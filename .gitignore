@@ -1,1 +1,15 @@
-target/ 
+# Compilacion de Maven
+target/
+*.class
+
+# Configuracion local de Eclipse
+.settings/
+.project
+.classpath
+
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+*.iml
