@@ -1,0 +1,29 @@
+name: CI Sokoban Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Build, Quality Check & Tests
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout del repositori
+      uses: actions/checkout@v4
+
+    - name: Configurar Java JDK 26
+      uses: actions/setup-java@v4
+      with:
+        java-version: '26'
+        distribution: 'oracle'
+        cache: maven
+
+    - name: Comprovar qualitat del codi (Checkstyle <= 120 caracters)
+      run: mvn checkstyle:check
+
+    - name: Executar suite de tests unitaris
+      run: mvn test
