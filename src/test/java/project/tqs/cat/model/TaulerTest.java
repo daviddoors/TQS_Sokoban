@@ -19,4 +19,37 @@ public class TaulerTest {
         assertEquals(5, tauler.getFiles());
         assertEquals(5, tauler.getColumnes());
     }
+    
+    /**
+     * Cas de prova: Comprovar si una coordenada està dins dels límits del tauler.
+     * Tècnica: Caixa Negra - Valors Límit (0, files-1, columnes-1) i Valors No Vàlids (-1, >=files).
+     */
+    @Test
+    void testPosicioDinsLimits() {
+        Tauler tauler = new Tauler(5, 5);
+
+     // Valors valids: limits (0 i 4), immediats interiors (1 i 3) i valor mig (2)
+        assertTrue(tauler.esPosicioValida(0, 0));
+        assertTrue(tauler.esPosicioValida(1, 1));
+        assertTrue(tauler.esPosicioValida(2, 2));
+        assertTrue(tauler.esPosicioValida(3, 3));
+        assertTrue(tauler.esPosicioValida(4, 4));
+
+        // Limits inferiors i valors negatius (a - 1 i molt per sota)
+        assertFalse(tauler.esPosicioValida(-1, 2));
+        assertFalse(tauler.esPosicioValida(-100, 2));
+        assertFalse(tauler.esPosicioValida(2, -1));
+        assertFalse(tauler.esPosicioValida(2, -100));
+
+        // Limits superiors i valors superiors (b + 1 i molt per sobre)
+        assertFalse(tauler.esPosicioValida(5, 2));
+        assertFalse(tauler.esPosicioValida(100, 2));
+        assertFalse(tauler.esPosicioValida(2, 5));
+        assertFalse(tauler.esPosicioValida(2, 100));
+
+        // Ambdos eixos fora de limits simultaniament
+        assertFalse(tauler.esPosicioValida(-1, -1));
+        assertFalse(tauler.esPosicioValida(5, 5));
+        assertFalse(tauler.esPosicioValida(-100, 100));
+    }
 }
