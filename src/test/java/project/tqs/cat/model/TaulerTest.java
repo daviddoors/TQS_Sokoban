@@ -18,6 +18,16 @@ public class TaulerTest {
         assertNotNull(tauler);
         assertEquals(5, tauler.getFiles());
         assertEquals(5, tauler.getColumnes());
+        
+     // Limit inferior valid (1x1)
+        Tauler taulerMinim = new Tauler(1, 1);
+        assertEquals(1, taulerMinim.getFiles());
+        assertEquals(1, taulerMinim.getColumnes());
+
+        // Valor mig tipic
+        Tauler taulerMig = new Tauler(10, 10);
+        assertEquals(10, taulerMig.getFiles());
+        assertEquals(10, taulerMig.getColumnes());
     }
     
     /**
