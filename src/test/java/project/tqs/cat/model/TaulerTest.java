@@ -62,4 +62,20 @@ public class TaulerTest {
         assertFalse(tauler.esPosicioValida(5, 5));
         assertFalse(tauler.esPosicioValida(-100, 100));
     }
+    
+    @Test
+    void testCrearTaulerDimensionsNoValidesContracte() {
+        // Valors frontera no valids (0)
+        assertThrows(IllegalArgumentException.class, () -> new Tauler(0, 5));
+        assertThrows(IllegalArgumentException.class, () -> new Tauler(5, 0));
+
+        // Valors immediats negatius (-1)
+        assertThrows(IllegalArgumentException.class, () -> new Tauler(-1, 5));
+        assertThrows(IllegalArgumentException.class, () -> new Tauler(5, -1));
+
+        // Valors molt negatius (-100)
+        assertThrows(IllegalArgumentException.class, () -> new Tauler(-100, 5));
+        assertThrows(IllegalArgumentException.class, () -> new Tauler(5, -100));
+        assertThrows(IllegalArgumentException.class, () -> new Tauler(-100, -100));
+    }
 }
