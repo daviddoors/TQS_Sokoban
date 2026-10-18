@@ -16,5 +16,48 @@ class PosicioTest {
         assertEquals(2, pos.getFila());
         assertEquals(3, pos.getColumna());
     }
+    
+    /**
+     * Cas de prova: Creacio d'una posicio en els valors frontera i valors optics.
+     * Tecnica: Caixa Negra - Valors Limit i Frontera (0, 1, valor mig 2, limit superior 4).
+     */
+    @Test
+    void testCrearPosicioValorsFrontera() {
+        // Limit inferior (0, 0)
+        Posicio p0 = new Posicio(0, 0);
+        assertEquals(0, p0.getFila());
+        assertEquals(0, p0.getColumna());
+
+        // Immediat interior (1, 1)
+        Posicio p1 = new Posicio(1, 1);
+        assertEquals(1, p1.getFila());
+        assertEquals(1, p1.getColumna());
+
+        // Valor mig (2, 2)
+        Posicio pMig = new Posicio(2, 2);
+        assertEquals(2, pMig.getFila());
+        assertEquals(2, pMig.getColumna());
+
+        // Limit superior d'un tauler 5x5 (4, 4)
+        Posicio p4 = new Posicio(4, 4);
+        assertEquals(4, p4.getFila());
+        assertEquals(4, p4.getColumna());
+    }
+
+    /**
+     * Cas de prova: Intent de creacio amb coordenades negatives violant el contracte.
+     * Tecnica: Disseny per Contracte - Verificacio de Precondicio (requereix fila >= 0 && col >= 0).
+     */
+    @Test
+    void testCrearPosicioNegativaInvalidaContracte() {
+        // Limit immediat exterior inferior (-1)
+        assertThrows(IllegalArgumentException.class, () -> new Posicio(-1, 0));
+        assertThrows(IllegalArgumentException.class, () -> new Posicio(0, -1));
+
+        // Valors fortament negatius (-100)
+        assertThrows(IllegalArgumentException.class, () -> new Posicio(-100, 2));
+        assertThrows(IllegalArgumentException.class, () -> new Posicio(2, -100));
+        assertThrows(IllegalArgumentException.class, () -> new Posicio(-100, -100));
+    }
 
 }
