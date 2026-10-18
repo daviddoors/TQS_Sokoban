@@ -31,4 +31,22 @@ public class Posicio {
     public int getColumna() {
         return columna;
     }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Posicio altra = (Posicio) obj;
+        boolean mateixaFila = (fila == altra.fila);
+        boolean mateixaColumna = (columna == altra.columna);
+
+        boolean sonIguals = mateixaFila && mateixaColumna;
+        return sonIguals;
+    }
 }
