@@ -59,5 +59,28 @@ class PosicioTest {
         assertThrows(IllegalArgumentException.class, () -> new Posicio(2, -100));
         assertThrows(IllegalArgumentException.class, () -> new Posicio(-100, -100));
     }
+    
+    /**
+     * Cas de prova: Comprovació d'igualtat entre dues posicions.
+     * Tècnica: Caixa Negra - Partició Equivalent (posicions coincidents i diferents).
+     */
+    @Test
+    void testEqualsPosicio() {
+        Posicio p1 = new Posicio(2, 3);
+        Posicio p2 = new Posicio(2, 3);
+        Posicio p3 = new Posicio(1, 3);
+        Posicio p4 = new Posicio(2, 4);
+
+        // Mateixes coordenades han de ser equivalents
+        assertEquals(p1, p2);
+
+        // Coordenades diferents han de ser diferents
+        assertNotEquals(p1, p3);
+        assertNotEquals(p1, p4);
+
+        // Comparació amb null o un altre tipus d'objecte
+        assertNotEquals(p1, null);
+        assertNotEquals(p1, "un_text");
+    }
 
 }
