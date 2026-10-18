@@ -17,6 +17,9 @@ public class Posicio {
      * @post getFila() == numFila && getColumna() == numColumna
      */
     public Posicio(int numFila, int numColumna) {
+    	if (numFila < 0 || numColumna < 0) {
+            throw new IllegalArgumentException("Les coordenades no poden ser negatives");
+        }
         fila = numFila;
         columna = numColumna;
     }
