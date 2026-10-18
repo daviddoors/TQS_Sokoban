@@ -17,14 +17,15 @@ public class Posicio {
      * @post getFila() == numFila && getColumna() == numColumna
      */
     public Posicio(int numFila, int numColumna) {
-        
+        fila = numFila;
+        columna = numColumna;
     }
 
     public int getFila() {
-    	return 0;
+        return fila;
     }
 
     public int getColumna() {
-    	return 0;
+        return columna;
     }
 }
