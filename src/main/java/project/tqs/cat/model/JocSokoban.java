@@ -18,6 +18,7 @@ public class JocSokoban {
 
     private Tauler tauler;
     private int nivellActual;
+    private boolean partidaFinalitzada;
 
     /**
      * Crea un joc amb les seves dependencies.
@@ -85,6 +86,24 @@ public class JocSokoban {
     /** @return nombre de moviments fets a la partida actual */
     public int getMoviments() {
         return historial.getQuantitatPassos();
+    }
+
+    /**
+     * Acaba la partida i desa la puntuacio del jugador.
+     * Versio 1.
+     *
+     * @param jugador nom del jugador
+     * @return el resultat de desar la puntuacio
+     */
+    public boolean finalitzarPartida(String jugador) {
+        boolean desada = repo.desarPuntuacio(nivellActual, getMoviments(), jugador);
+        partidaFinalitzada = true;
+        audio.reproduirEfecte("victoria");
+        return desada;
+    }
+
+    public boolean isPartidaFinalitzada() {
+        return partidaFinalitzada;
     }
 
     /** Precondicio comuna: hi ha d'haver un nivell carregat. */
