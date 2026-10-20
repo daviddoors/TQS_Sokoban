@@ -32,4 +32,33 @@ class CasellaTest {
         assertEquals(DESTI, new Casella(DESTI).getTipus());
     }
 
+        // Caixa negra - sense indicar color, el color es CAP
+    @Test
+    void testColorPerDefecte() {
+        assertEquals(CAP, new Casella(TERRA).getColorDesti());
+        assertEquals(CAP, new Casella(DESTI).getColorDesti());
+    }
+
+    // Caixa negra - un desti accepta tots els colors (una particio per color)
+    @Test
+    void testDestiAmbColor() {
+        assertEquals(VERMELL, new Casella(DESTI, VERMELL).getColorDesti());
+        assertEquals(BLAU, new Casella(DESTI, BLAU).getColorDesti());
+        assertEquals(VERD, new Casella(DESTI, VERD).getColorDesti());
+        assertEquals(CAP, new Casella(DESTI, CAP).getColorDesti());
+    }
+
+    // Disseny per contracte - precondicions dels constructors
+    @Test
+    void testConstructorIncorrecte() {
+        // tipus o color null
+        assertThrows(IllegalArgumentException.class, () -> new Casella(null));
+        assertThrows(IllegalArgumentException.class, () -> new Casella(DESTI, null));
+        // color en una casella que no es desti
+        assertThrows(IllegalArgumentException.class, () -> new Casella(TERRA, BLAU));
+        assertThrows(IllegalArgumentException.class, () -> new Casella(PARET, VERD));
+        // una casella que no es desti amb color CAP si que es correcta
+        assertEquals(CAP, new Casella(TERRA, CAP).getColorDesti());
+    }
+
 }
