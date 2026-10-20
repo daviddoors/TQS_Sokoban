@@ -24,4 +24,12 @@ class CasellaTest {
     }
 
 
+    // Caixa negra - el constructor guarda el tipus indicat
+    @Test
+    void testGetTipus() {
+        assertEquals(TERRA, new Casella(TERRA).getTipus());
+        assertEquals(PARET, new Casella(PARET).getTipus());
+        assertEquals(DESTI, new Casella(DESTI).getTipus());
+    }
+
 }
