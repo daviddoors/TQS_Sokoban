@@ -173,4 +173,62 @@ class JocSokobanTest {
         assertTrue(joc.isPartidaFinalitzada());
         assertEquals("victoria", audio.getUltimEfecte());
     }
+
+    /**
+     * Cas de prova: Precondicions de finalitzarPartida.
+     * Tecnica: Disseny per Contracte + Mock object amb Mockito
+     * (verifyNoInteractions: amb dades no valides no s'ha d'accedir al repositori).
+     * Particions no valides: sense nivell iniciat, jugador null, jugador buit,
+     * jugador nomes amb espais.
+     */
+    @Test
+    void testFinalitzarPartidaContracte() {
+        assertThrows(IllegalStateException.class, () -> joc.finalitzarPartida("David"));
+
+        loader.afegirNivell(1, new Tauler(5, 5));
+        joc.iniciarNivell(1);
+        assertThrows(IllegalArgumentException.class, () -> joc.finalitzarPartida(null));
+        assertThrows(IllegalArgumentException.class, () -> joc.finalitzarPartida(""));
+        assertThrows(IllegalArgumentException.class, () -> joc.finalitzarPartida("   "));
+
+        verifyNoInteractions(repo);
+        assertFalse(joc.isPartidaFinalitzada());
+    }
+
+    /**
+     * Cas de prova: No es pot finalitzar dues vegades la mateixa partida.
+     * Tecnica: Mock object amb Mockito - es verifica que el repositori
+     * nomes rep una crida encara que es demani finalitzar dues vegades.
+     */
+    @Test
+    void testFinalitzarPartidaDuesVegades() {
+        loader.afegirNivell(1, new Tauler(5, 5));
+        joc.iniciarNivell(1);
+        when(historial.getQuantitatPassos()).thenReturn(3);
+        when(repo.desarPuntuacio(1, 3, "Ali")).thenReturn(true);
+
+        joc.finalitzarPartida("Ali");
+        assertThrows(IllegalStateException.class, () -> joc.finalitzarPartida("Ali"));
+
+        verify(repo, times(1)).desarPuntuacio(1, 3, "Ali");
+    }
+
+    /**
+     * Cas de prova: El repositori no pot desar la puntuacio (p. ex. fitxer bloquejat).
+     * Tecnica: Mock object amb Mockito que simula un error (retorna false).
+     * Resultat esperat: retorna false, la partida queda igualment finalitzada
+     * i es reprodueix l'efecte "error_desar" en lloc de "victoria".
+     */
+    @Test
+    void testFinalitzarPartidaErrorDesant() {
+        loader.afegirNivell(1, new Tauler(5, 5));
+        joc.iniciarNivell(1);
+        when(historial.getQuantitatPassos()).thenReturn(4);
+        when(repo.desarPuntuacio(1, 4, "David")).thenReturn(false);
+
+        assertFalse(joc.finalitzarPartida("David"));
+
+        assertTrue(joc.isPartidaFinalitzada());
+        assertEquals("error_desar", audio.getUltimEfecte());
+    }
 }
