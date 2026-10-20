@@ -70,6 +70,7 @@ class PosicioTest {
         Posicio p2 = new Posicio(2, 3);
         Posicio p3 = new Posicio(1, 3);
         Posicio p4 = new Posicio(2, 4);
+        
 
         // Mateixes coordenades han de ser equivalents
         assertEquals(p1, p2);
@@ -84,11 +85,27 @@ class PosicioTest {
     }
     
     @Test
-    void testMourePosicio()
+    void testMourePosicioBasic()
     {
-    	Posicio origen = new Posicio(2, 3);
+    	Posicio origen = new Posicio(2, 2);
     	
-    	Posicio amunt = origen.moure()
+    	//Direccio Amunt
+    	Posicio destiAmunt = origen.moure(Direccio.AMUNT);
+    	assertEquals(new Posicio(1,2), destiAmunt);
+    	
+    	//Direccio Avall
+    	Posicio destiAvall = origen.moure(Direccio.AVALL);
+    	assertEquals(new Posicio(1,2), destiAvall);
+    	
+    	//Direccio Esquerra
+    	Posicio destiEsquerra = origen.moure(Direccio.ESQUERRA);
+    	assertEquals(new Posicio(1,2), destiEsquerra);
+    	
+    	//Direccio Dreta
+    	Posicio destiDreta = origen.moure(Direccio.DRETA);
+    	assertEquals(new Posicio(1,2), destiDreta);
+ 
+    	
     	
     }
 
