@@ -151,4 +151,26 @@ class JocSokobanTest {
         verify(historial, never()).desferUltimMoviment();
         assertTrue(audio.getEfectes().isEmpty());
     }
+
+    /**
+     * Cas de prova: En acabar la partida es desa la puntuacio.
+     * Tecnica: Mock objects amb Mockito (ScoreRepository i HistorialMoviments).
+     * Es programa el nombre de passos de l'historial i el resultat del repositori,
+     * i es verifica que el repositori rep exactament (nivell, passos, jugador).
+     * Resultat esperat: retorna true, la partida queda finalitzada i sona "victoria".
+     */
+    @Test
+    void testFinalitzarPartidaDesaPuntuacio() {
+        loader.afegirNivell(2, new Tauler(5, 5));
+        joc.iniciarNivell(2);
+        when(historial.getQuantitatPassos()).thenReturn(7);
+        when(repo.desarPuntuacio(2, 7, "David")).thenReturn(true);
+
+        assertFalse(joc.isPartidaFinalitzada());
+        assertTrue(joc.finalitzarPartida("David"));
+
+        verify(repo, times(1)).desarPuntuacio(2, 7, "David");
+        assertTrue(joc.isPartidaFinalitzada());
+        assertEquals("victoria", audio.getUltimEfecte());
+    }
 }
