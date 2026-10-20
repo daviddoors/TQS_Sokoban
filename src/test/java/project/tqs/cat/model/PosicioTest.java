@@ -87,6 +87,9 @@ class PosicioTest {
     @Test
     void testMourePosicioBasic()
     {
+    	//TEST PARTICIO EQUIVALENT VÀLIDA
+    	//testejar els 4 posibles moviments del enum Direccio
+    	
     	Posicio origen = new Posicio(2, 2);
     	
     	//Direccio Amunt
