@@ -54,6 +54,23 @@ public class Posicio {
     {
     	int novaFila = fila;
     	int novaColumna = columna;
+    	
+    	if(dir == Direccio.AMUNT)
+    	{
+            novaFila = fila - 1;
+    	}
+    	
+    	if (dir == Direccio.AVALL) {
+            novaFila = fila + 1;
+        }
+
+        if (dir == Direccio.ESQUERRA) {
+            novaColumna = columna - 1;
+        }
+
+        if (dir == Direccio.DRETA) {
+            novaColumna = columna + 1;
+        }
     	Posicio resultat = new Posicio(novaFila, novaColumna);
     	return resultat;
     	

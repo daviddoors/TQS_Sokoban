@@ -95,18 +95,16 @@ class PosicioTest {
     	
     	//Direccio Avall
     	Posicio destiAvall = origen.moure(Direccio.AVALL);
-    	assertEquals(new Posicio(1,2), destiAvall);
+    	assertEquals(new Posicio(3,2), destiAvall);
     	
     	//Direccio Esquerra
     	Posicio destiEsquerra = origen.moure(Direccio.ESQUERRA);
-    	assertEquals(new Posicio(1,2), destiEsquerra);
+    	assertEquals(new Posicio(2,1), destiEsquerra);
     	
     	//Direccio Dreta
     	Posicio destiDreta = origen.moure(Direccio.DRETA);
-    	assertEquals(new Posicio(1,2), destiDreta);
+    	assertEquals(new Posicio(2,3), destiDreta);
  
-    	
-    	
     }
 
 }
