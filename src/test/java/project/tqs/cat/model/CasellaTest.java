@@ -61,4 +61,13 @@ class CasellaTest {
         assertEquals(CAP, new Casella(TERRA, CAP).getColorDesti());
     }
 
+    // Caixa negra - omplir un forat buit (particio valida)
+    @Test
+    void testOmplirForat() {
+        Casella forat = new Casella(FORAT_BUIT);
+        forat.omplirForat();
+        assertEquals(FORAT_OMPLERT, forat.getTipus());
+        assertTrue(forat.esTransitable());
+    }
+
 }
