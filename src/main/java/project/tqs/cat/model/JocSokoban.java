@@ -67,11 +67,13 @@ public class JocSokoban {
 
     /**
      * Desfa l'ultim moviment de la partida.
-     * Versio 1.
+     * Versio 2: es comprova que hi hagi un nivell en joc.
      *
      * @return true si s'ha desfet un moviment, false si l'historial era buit
+     * @pre getTauler() != null (si no, IllegalStateException)
      */
     public boolean desferMoviment() {
+        comprovarNivellIniciat();
         Direccio ultim = historial.desferUltimMoviment();
         if (ultim == null) {
             return false;
@@ -83,5 +85,12 @@ public class JocSokoban {
     /** @return nombre de moviments fets a la partida actual */
     public int getMoviments() {
         return historial.getQuantitatPassos();
+    }
+
+    /** Precondicio comuna: hi ha d'haver un nivell carregat. */
+    private void comprovarNivellIniciat() {
+        if (tauler == null) {
+            throw new IllegalStateException("No hi ha cap nivell iniciat");
+        }
     }
 }
