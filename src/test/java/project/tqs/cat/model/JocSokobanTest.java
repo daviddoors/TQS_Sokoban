@@ -53,4 +53,38 @@ class JocSokobanTest {
         assertEquals(1, joc.getNivellActual());
         assertEquals("inici_nivell", audio.getUltimEfecte());
     }
+
+    /**
+     * Cas de prova: Precondicions d'iniciarNivell.
+     * Tecnica: Disseny per Contracte (idNivell > 0) + Caixa Negra - valor
+     * frontera (0), immediat exterior (-1) i nivell inexistent (el mock retorna null).
+     * Resultat esperat: excepcio i cap so reproduit.
+     */
+    @Test
+    void testIniciarNivellContracte() {
+        assertThrows(IllegalArgumentException.class, () -> joc.iniciarNivell(0));
+        assertThrows(IllegalArgumentException.class, () -> joc.iniciarNivell(-1));
+        // Amb id no valid no s'ha de consultar el loader
+        assertEquals(0, loader.getCrides());
+
+        // Nivell 99 no configurat al mock: el loader retorna null
+        assertThrows(IllegalStateException.class, () -> joc.iniciarNivell(99));
+        assertEquals(1, loader.getCrides());
+
+        assertTrue(audio.getEfectes().isEmpty());
+        assertNull(joc.getTauler());
+    }
+
+    /**
+     * Cas de prova: El constructor no accepta dependencies nul·les.
+     * Tecnica: Disseny per Contracte - precondicio del constructor
+     * (una particio no valida per cada parametre).
+     */
+    @Test
+    void testConstructorContracte() {
+        assertThrows(IllegalArgumentException.class, () -> new JocSokoban(null, audio, repo, historial));
+        assertThrows(IllegalArgumentException.class, () -> new JocSokoban(loader, null, repo, historial));
+        assertThrows(IllegalArgumentException.class, () -> new JocSokoban(loader, audio, null, historial));
+        assertThrows(IllegalArgumentException.class, () -> new JocSokoban(loader, audio, repo, null));
+    }
 }
