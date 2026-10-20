@@ -55,6 +55,7 @@ public class JocSokoban {
         }
         tauler = nouTauler;
         nivellActual = idNivell;
+        partidaFinalitzada = false;
         audio.reproduirEfecte("inici_nivell");
     }
 
@@ -90,15 +91,30 @@ public class JocSokoban {
 
     /**
      * Acaba la partida i desa la puntuacio del jugador.
-     * Versio 1.
+     * Versio 2: precondicions i tractament de l'error en desar.
      *
      * @param jugador nom del jugador
-     * @return el resultat de desar la puntuacio
+     * @return true si la puntuacio s'ha desat, false si el repositori ha fallat
+     * @pre hi ha un nivell iniciat i la partida no esta finalitzada (si no, IllegalStateException)
+     * @pre jugador != null i no buit (si no, IllegalArgumentException)
+     * @post isPartidaFinalitzada() == true
      */
     public boolean finalitzarPartida(String jugador) {
+        comprovarNivellIniciat();
+        if (partidaFinalitzada) {
+            throw new IllegalStateException("La partida ja esta finalitzada");
+        }
+        if (jugador == null || jugador.isBlank()) {
+            throw new IllegalArgumentException("El nom del jugador no pot ser buit");
+        }
+
         boolean desada = repo.desarPuntuacio(nivellActual, getMoviments(), jugador);
         partidaFinalitzada = true;
-        audio.reproduirEfecte("victoria");
+        if (desada) {
+            audio.reproduirEfecte("victoria");
+        } else {
+            audio.reproduirEfecte("error_desar");
+        }
         return desada;
     }
 
