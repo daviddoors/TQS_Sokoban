@@ -18,4 +18,8 @@ public class Casella {
         }
         return true;
     }
+
+    public TipusCasella getTipus() {
+        return tipus;
+    }
 }
