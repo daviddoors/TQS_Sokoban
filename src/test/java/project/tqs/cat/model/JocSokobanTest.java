@@ -138,4 +138,17 @@ class JocSokobanTest {
         when(historial.getQuantitatPassos()).thenReturn(12);
         assertEquals(12, joc.getMoviments());
     }
+
+    /**
+     * Cas de prova: Desfer abans d'haver iniciat cap nivell.
+     * Tecnica: Disseny per Contracte (precondicio: hi ha un nivell iniciat) +
+     * Mock object amb Mockito: es verifica amb never() que no s'ha tocat l'historial.
+     */
+    @Test
+    void testDesferSenseNivellIniciat() {
+        assertThrows(IllegalStateException.class, () -> joc.desferMoviment());
+
+        verify(historial, never()).desferUltimMoviment();
+        assertTrue(audio.getEfectes().isEmpty());
+    }
 }
