@@ -4,6 +4,10 @@ package project.tqs.cat.model;
  * Classe principal del Model: controla l'estat d'una partida de Sokoban.
  * Rep les dependencies externes (carrega de nivells, audio, puntuacions i
  * historial) pel constructor perque als tests es puguin substituir per mocks.
+ *
+ * Contracte:
+ * - Invariant: loader, audio, repo i historial mai son null
+ * - Invariant: si getTauler() != null, getNivellActual() > 0
  */
 public class JocSokoban {
 
@@ -15,8 +19,16 @@ public class JocSokoban {
     private Tauler tauler;
     private int nivellActual;
 
+    /**
+     * Crea un joc amb les seves dependencies.
+     *
+     * @pre cap parametre es null (si no, IllegalArgumentException)
+     */
     public JocSokoban(NivellLoader nivellLoader, AudioPlayer audioPlayer,
                       ScoreRepository scoreRepository, HistorialMoviments historialMoviments) {
+        if (nivellLoader == null || audioPlayer == null || scoreRepository == null || historialMoviments == null) {
+            throw new IllegalArgumentException("Les dependencies del joc no poden ser nul·les");
+        }
         loader = nivellLoader;
         audio = audioPlayer;
         repo = scoreRepository;
@@ -25,12 +37,22 @@ public class JocSokoban {
 
     /**
      * Carrega el nivell indicat i el deixa preparat per jugar.
-     * Versio 1.
+     * Versio 2: es comproven les precondicions i que el nivell existeixi.
      *
      * @param idNivell identificador del nivell
+     * @pre idNivell > 0 (si no, IllegalArgumentException)
+     * @pre el nivell existeix (si el loader retorna null, IllegalStateException)
+     * @post getTauler() es el tauler del nivell i getNivellActual() == idNivell
      */
     public void iniciarNivell(int idNivell) {
-        tauler = loader.carregarNivell(idNivell);
+        if (idNivell <= 0) {
+            throw new IllegalArgumentException("L'identificador de nivell ha de ser positiu");
+        }
+        Tauler nouTauler = loader.carregarNivell(idNivell);
+        if (nouTauler == null) {
+            throw new IllegalStateException("El nivell " + idNivell + " no existeix");
+        }
+        tauler = nouTauler;
         nivellActual = idNivell;
         audio.reproduirEfecte("inici_nivell");
     }
