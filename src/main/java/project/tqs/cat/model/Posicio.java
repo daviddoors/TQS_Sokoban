@@ -49,4 +49,14 @@ public class Posicio {
         boolean sonIguals = mateixaFila && mateixaColumna;
         return sonIguals;
     }
+    
+    public Posicio moure(Direccio dir)
+    {
+    	int novaFila = fila;
+    	int novaColumna = columna;
+    	Posicio resultat = new Posicio(novaFila, novaColumna);
+    	return resultat;
+    	
+    	
+    }
 }

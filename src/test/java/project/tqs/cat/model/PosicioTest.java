@@ -82,5 +82,14 @@ class PosicioTest {
         assertNotEquals(p1, null);
         assertNotEquals(p1, "un_text");
     }
+    
+    @Test
+    void testMourePosicio()
+    {
+    	Posicio origen = new Posicio(2, 3);
+    	
+    	Posicio amunt = origen.moure()
+    	
+    }
 
 }
