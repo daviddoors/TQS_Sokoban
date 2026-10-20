@@ -64,4 +64,24 @@ public class JocSokoban {
     public int getNivellActual() {
         return nivellActual;
     }
+
+    /**
+     * Desfa l'ultim moviment de la partida.
+     * Versio 1.
+     *
+     * @return true si s'ha desfet un moviment, false si l'historial era buit
+     */
+    public boolean desferMoviment() {
+        Direccio ultim = historial.desferUltimMoviment();
+        if (ultim == null) {
+            return false;
+        }
+        audio.reproduirEfecte("desfer");
+        return true;
+    }
+
+    /** @return nombre de moviments fets a la partida actual */
+    public int getMoviments() {
+        return historial.getQuantitatPassos();
+    }
 }
