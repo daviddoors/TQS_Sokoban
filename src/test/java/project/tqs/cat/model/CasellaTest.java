@@ -70,4 +70,13 @@ class CasellaTest {
         assertTrue(forat.esTransitable());
     }
 
+    // Disseny per contracte - nomes es pot omplir un FORAT_BUIT (particions no valides)
+    @Test
+    void testOmplirForatIncorrecte() {
+        assertThrows(IllegalStateException.class, () -> new Casella(TERRA).omplirForat());
+        assertThrows(IllegalStateException.class, () -> new Casella(PARET).omplirForat());
+        assertThrows(IllegalStateException.class, () -> new Casella(FORAT_OMPLERT).omplirForat());
+        assertThrows(IllegalStateException.class, () -> new Casella(DESTI).omplirForat());
+    }
+
 }
