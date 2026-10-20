@@ -16,5 +16,12 @@ class CasellaTest {
         assertTrue(new Casella(FORAT_OMPLERT).esTransitable());
     }
 
+    // Caixa negra - particio "no transitable"
+    @Test
+    void testNoEsTransitable() {
+        assertFalse(new Casella(PARET).esTransitable());
+        assertFalse(new Casella(FORAT_BUIT).esTransitable());
+    }
+
 
 }
