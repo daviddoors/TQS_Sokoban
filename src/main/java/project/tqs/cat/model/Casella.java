@@ -50,7 +50,12 @@ public class Casella {
     }
 
     // Quan una caixa cau en un forat, el forat queda tapat
+    // pre: la casella ha de ser FORAT_BUIT
+    // post: la casella passa a FORAT_OMPLERT
     public void omplirForat() {
+        if (tipus != TipusCasella.FORAT_BUIT) {
+            throw new IllegalStateException("Aquesta casella no es un forat buit");
+        }
         tipus = TipusCasella.FORAT_OMPLERT;
     }
 }
