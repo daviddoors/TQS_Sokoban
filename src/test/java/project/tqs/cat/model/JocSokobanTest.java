@@ -87,4 +87,55 @@ class JocSokobanTest {
         assertThrows(IllegalArgumentException.class, () -> new JocSokoban(loader, audio, null, historial));
         assertThrows(IllegalArgumentException.class, () -> new JocSokoban(loader, audio, repo, null));
     }
+
+    /**
+     * Cas de prova: Desfer l'ultim moviment quan l'historial en te.
+     * Tecnica: Mock object amb Mockito (HistorialMoviments). Es programa
+     * el mock perque retorni una direccio i despres es verifica la interaccio.
+     * Resultat esperat: retorna true, es demana l'ultim moviment una vegada
+     * i es reprodueix l'efecte "desfer".
+     */
+    @Test
+    void testDesferMovimentAmbHistorial() {
+        loader.afegirNivell(1, new Tauler(5, 5));
+        joc.iniciarNivell(1);
+        when(historial.desferUltimMoviment()).thenReturn(Direccio.AMUNT);
+
+        assertTrue(joc.desferMoviment());
+
+        verify(historial, times(1)).desferUltimMoviment();
+        assertEquals("desfer", audio.getUltimEfecte());
+    }
+
+    /**
+     * Cas de prova: Desfer amb l'historial buit.
+     * Tecnica: Mock object amb Mockito + Caixa Negra - valor limit (historial
+     * amb 0 moviments: el mock retorna null).
+     * Resultat esperat: retorna false i no es reprodueix el so de desfer.
+     */
+    @Test
+    void testDesferMovimentHistorialBuit() {
+        loader.afegirNivell(1, new Tauler(5, 5));
+        joc.iniciarNivell(1);
+        when(historial.desferUltimMoviment()).thenReturn(null);
+
+        assertFalse(joc.desferMoviment());
+
+        verify(historial).desferUltimMoviment();
+        assertEquals("inici_nivell", audio.getUltimEfecte());
+    }
+
+    /**
+     * Cas de prova: El nombre de moviments es el que indica l'historial.
+     * Tecnica: Mock object amb Mockito (stub de getQuantitatPassos) +
+     * Caixa Negra - valor limit (0) i valor tipic (12).
+     */
+    @Test
+    void testGetMovimentsDelegaEnHistorial() {
+        when(historial.getQuantitatPassos()).thenReturn(0);
+        assertEquals(0, joc.getMoviments());
+
+        when(historial.getQuantitatPassos()).thenReturn(12);
+        assertEquals(12, joc.getMoviments());
+    }
 }
