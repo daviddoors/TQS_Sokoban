@@ -48,4 +48,9 @@ public class Casella {
         }
         return true;
     }
+
+    // Quan una caixa cau en un forat, el forat queda tapat
+    public void omplirForat() {
+        tipus = TipusCasella.FORAT_OMPLERT;
+    }
 }
