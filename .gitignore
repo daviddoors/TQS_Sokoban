@@ -12,4 +12,6 @@ target/
 Thumbs.db
 *.log
 .idea/
-*.iml
+*.iml.metadata/ 
+ 
+.metadata/
