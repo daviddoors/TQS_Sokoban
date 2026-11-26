@@ -124,5 +124,24 @@ class PosicioTest {
         assertEquals(new Posicio(2, 3).hashCode(), new Posicio(2, 3).hashCode());
         assertEquals(new Posicio(0, 0).hashCode(), new Posicio(0, 0).hashCode());
     }
+    
+    /**
+     * Cas de prova: Posicions simetriques han de tenir hashCode diferent i
+     * Posicio ha de funcionar com a clau d'un HashMap.
+     * Tecnica: Caixa Negra - Particio Equivalent (posicions diferents).
+     * Amb una versio 1 "fila + columna" aquest test falla: (1,2) i (2,1) donen 3.
+     */
+    @Test
+    void testHashCodePosicionsSimetriques() {
+        assertNotEquals(new Posicio(1, 2).hashCode(), new Posicio(2, 1).hashCode());
+        assertNotEquals(new Posicio(0, 3).hashCode(), new Posicio(3, 0).hashCode());
+
+        Map<Posicio, String> caixes = new HashMap<>();
+        caixes.put(new Posicio(1, 2), "caixa A");
+        caixes.put(new Posicio(2, 1), "caixa B");
+        assertEquals(2, caixes.size());
+        assertEquals("caixa A", caixes.get(new Posicio(1, 2)));
+        assertEquals("caixa B", caixes.get(new Posicio(2, 1)));
+    }
 
 }
