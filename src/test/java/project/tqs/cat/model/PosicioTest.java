@@ -1,4 +1,6 @@
 package project.tqs.cat.model;
+import java.util.HashMap;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
@@ -108,6 +110,19 @@ class PosicioTest {
     	Posicio destiDreta = origen.moure(Direccio.DRETA);
     	assertEquals(new Posicio(2,3), destiDreta);
  
+    }
+    
+    /**
+     * Cas de prova: Dues posicions iguals han de tenir el mateix hashCode.
+     * Tecnica: Caixa Negra - Particio Equivalent (objectes iguals segons equals).
+     * Motiu: contracte de Java (equals => mateix hashCode). Posicio s'utilitza com a
+     * clau del Map de caixes de JocSokoban.
+     */
+    @Test
+    
+    void testHashCodeCoherentAmbEquals() {
+        assertEquals(new Posicio(2, 3).hashCode(), new Posicio(2, 3).hashCode());
+        assertEquals(new Posicio(0, 0).hashCode(), new Posicio(0, 0).hashCode());
     }
 
 }
