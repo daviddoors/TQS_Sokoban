@@ -23,4 +23,18 @@ class CaixaTest {
         assertEquals(CAP, new Caixa(CAP).getColor());
         assertFalse(new Caixa(CAP).isEnfonsada());
     }
+    
+ // ===================== Commit 3 (fase vermella) =====================
+
+    /**
+     * Cas de prova: Enfonsar una caixa (cau en un forat).
+     * Tecnica: Caixa Negra - Particio Equivalent Valida (caixa no enfonsada).
+     */
+    @Test
+    void testEnfonsar() {
+        Caixa caixa = new Caixa(VERD);
+        caixa.enfonsar();
+        assertTrue(caixa.isEnfonsada());
+        assertEquals(VERD, caixa.getColor());
+    }
 }
