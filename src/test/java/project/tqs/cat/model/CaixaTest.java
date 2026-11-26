@@ -37,4 +37,22 @@ class CaixaTest {
         assertTrue(caixa.isEnfonsada());
         assertEquals(VERD, caixa.getColor());
     }
+    
+ // ===================== Commit 5 (fase vermella) =====================
+
+    /**
+     * Cas de prova: Precondicions de Caixa.
+     * Tecnica: Disseny per Contracte:
+     *  - constructor: color != null (IllegalArgumentException)
+     *  - enfonsar: la caixa no pot estar ja enfonsada (IllegalStateException)
+     */
+    @Test
+    void testCaixaContracte() {
+        assertThrows(IllegalArgumentException.class, () -> new Caixa(null));
+
+        Caixa caixa = new Caixa(BLAU);
+        caixa.enfonsar();
+        assertThrows(IllegalStateException.class, () -> caixa.enfonsar());
+        assertTrue(caixa.isEnfonsada());
+    }
 }
