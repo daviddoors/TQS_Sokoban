@@ -80,4 +80,44 @@ public class TaulerTest {
         assertFalse(tauler.esPosicioValida(1, 4));   // c1=T c2=T c3=T c4=F -> F
         assertTrue(tauler.esPosicioValida(2, 3));    // limits superiors valids
     }
+    
+    /**
+     * Cas de prova: Un tauler nou te totes les caselles de TERRA.
+     * Tecnica: Loop testing de bucles aniuats (files x columnes). Es prova el bucle
+     * intern i l'extern amb 1 iteracio, 2 iteracions i un valor tipic.
+     */
+    @Test
+    void testGraellaInicialTerra() {
+        int[][] mides = { {1, 1}, {1, 2}, {2, 1}, {2, 2}, {1, 7}, {7, 1}, {5, 8} };
+        for (int[] m : mides) {
+            Tauler tauler = new Tauler(m[0], m[1]);
+            for (int f = 0; f < m[0]; f++) {
+                for (int c = 0; c < m[1]; c++) {
+                    Casella casella = tauler.getCasella(new Posicio(f, c));
+                    assertNotNull(casella, "Casella null a " + f + "," + c);
+                    assertEquals(TipusCasella.TERRA, casella.getTipus());
+                }
+            }
+        }
+    }
+
+    /**
+     * Cas de prova: Canviar una casella no afecta les altres.
+     * Tecnica: Caixa Negra - particio valida + valors limit (cantonades del tauler).
+     */
+    @Test
+    void testSetGetCasella() {
+        Tauler tauler = new Tauler(3, 4);
+        Casella paret = new Casella(TipusCasella.PARET);
+        Casella desti = new Casella(TipusCasella.DESTI, ColorSokoban.BLAU);
+
+        tauler.setCasella(new Posicio(0, 0), paret);
+        tauler.setCasella(new Posicio(2, 3), desti);
+
+        assertSame(paret, tauler.getCasella(new Posicio(0, 0)));
+        assertSame(desti, tauler.getCasella(new Posicio(2, 3)));
+        assertEquals(TipusCasella.TERRA, tauler.getCasella(new Posicio(0, 1)).getTipus());
+        assertEquals(TipusCasella.TERRA, tauler.getCasella(new Posicio(1, 0)).getTipus());
+        assertNotSame(tauler.getCasella(new Posicio(1, 1)), tauler.getCasella(new Posicio(1, 2)));
+    }
 }
