@@ -63,6 +63,18 @@ public class NivellLoaderFitxer implements NivellLoader {
             case 'G':
                 tauler.setCasella(pos, new Casella(TipusCasella.TERRA));
                 break;
+            case '.':
+                tauler.setCasella(pos, new Casella(TipusCasella.DESTI, ColorSokoban.CAP));
+                break;
+            case 'r':
+                tauler.setCasella(pos, new Casella(TipusCasella.DESTI, ColorSokoban.VERMELL));
+                break;
+            case 'b':
+                tauler.setCasella(pos, new Casella(TipusCasella.DESTI, ColorSokoban.BLAU));
+                break;
+            case 'g':
+                tauler.setCasella(pos, new Casella(TipusCasella.DESTI, ColorSokoban.VERD));
+                break;
             case 'O':
                 tauler.setCasella(pos, new Casella(TipusCasella.FORAT_BUIT));
                 break;
