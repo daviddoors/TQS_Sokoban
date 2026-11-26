@@ -1,0 +1,19 @@
+fila,columna,esperat,cas
+0,0,true,limit inferior (cantonada superior esquerra)
+1,1,true,immediat interior inferior
+2,2,true,valor mig
+3,3,true,immediat interior superior
+4,4,true,limit superior (cantonada inferior dreta)
+0,4,true,cantonada superior dreta
+4,0,true,cantonada inferior esquerra
+-1,2,false,fila limit exterior inferior
+-100,2,false,fila molt negativa
+2,-1,false,columna limit exterior inferior
+2,-100,false,columna molt negativa
+5,2,false,fila limit exterior superior
+100,2,false,fila molt gran
+2,5,false,columna limit exterior superior
+2,100,false,columna molt gran
+-1,-1,false,ambdos eixos per sota
+5,5,false,ambdos eixos per sobre
+-100,100,false,un eix per sota i l'altre per sobre

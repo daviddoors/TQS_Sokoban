@@ -1,5 +1,6 @@
 package project.tqs.cat.model;
 
+
 /**
  * Representa una coordenada bidimensional al tauler.
  * 

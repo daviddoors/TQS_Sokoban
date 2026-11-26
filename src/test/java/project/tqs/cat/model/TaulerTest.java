@@ -1,5 +1,7 @@
 package project.tqs.cat.model;
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
 
 import org.junit.jupiter.api.Test;
 
@@ -31,36 +33,17 @@ public class TaulerTest {
     }
     
     /**
-     * Cas de prova: Comprovar si una coordenada està dins dels límits del tauler.
-     * Tècnica: Caixa Negra - Valors Límit (0, files-1, columnes-1) i Valors No Vàlids (-1, >=files).
+     * Cas de prova: Comprovar si una coordenada esta dins dels limits d'un tauler 5x5.
+     * Tecnica: Data-driven testing (dades al fitxer tauler_posicions_5x5.csv) +
+     * Caixa Negra - Valors Limit (0, 4), immediats interiors (1, 3), valor mig (2)
+     * i Particions No Valides (-1, -100, 5, 100 per cada eix).
+     * Columnes del CSV: fila, columna, resultat esperat, descripcio del cas
      */
-    @Test
-    void testPosicioDinsLimits() {
+    @ParameterizedTest
+    @CsvFileSource(resources = "/tauler_posicions_5x5.csv", numLinesToSkip = 1)
+    void testPosicioDinsLimits(int fila, int columna, boolean esperat, String cas) {
         Tauler tauler = new Tauler(5, 5);
-
-     // Valors valids: limits (0 i 4), immediats interiors (1 i 3) i valor mig (2)
-        assertTrue(tauler.esPosicioValida(0, 0));
-        assertTrue(tauler.esPosicioValida(1, 1));
-        assertTrue(tauler.esPosicioValida(2, 2));
-        assertTrue(tauler.esPosicioValida(3, 3));
-        assertTrue(tauler.esPosicioValida(4, 4));
-
-        // Limits inferiors i valors negatius (a - 1 i molt per sota)
-        assertFalse(tauler.esPosicioValida(-1, 2));
-        assertFalse(tauler.esPosicioValida(-100, 2));
-        assertFalse(tauler.esPosicioValida(2, -1));
-        assertFalse(tauler.esPosicioValida(2, -100));
-
-        // Limits superiors i valors superiors (b + 1 i molt per sobre)
-        assertFalse(tauler.esPosicioValida(5, 2));
-        assertFalse(tauler.esPosicioValida(100, 2));
-        assertFalse(tauler.esPosicioValida(2, 5));
-        assertFalse(tauler.esPosicioValida(2, 100));
-
-        // Ambdos eixos fora de limits simultaniament
-        assertFalse(tauler.esPosicioValida(-1, -1));
-        assertFalse(tauler.esPosicioValida(5, 5));
-        assertFalse(tauler.esPosicioValida(-100, 100));
+        assertEquals(esperat, tauler.esPosicioValida(fila, columna), cas);
     }
     
     @Test

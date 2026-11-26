@@ -4,6 +4,8 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class PosicioTest {
 
@@ -86,30 +88,40 @@ class PosicioTest {
         assertNotEquals(p1, "un_text");
     }
     
+    /**
+     * Cas de prova: Moure una posicio en les quatre direccions.
+     * Tecnica: Data-driven testing (@CsvSource) + Caixa Negra - Particions Equivalents
+     * (una per direccio) i valors limit (moure's des de la fila/columna 0 cap a dins).
+     * Columnes: fila inicial, columna inicial, direccio, fila esperada, columna esperada
+     */
+    @ParameterizedTest
+    @CsvSource({
+        "2, 2, AMUNT,    1, 2",
+        "2, 2, AVALL,    3, 2",
+        "2, 2, ESQUERRA, 2, 1",
+        "2, 2, DRETA,    2, 3",
+        "0, 0, AVALL,    1, 0",
+        "0, 0, DRETA,    0, 1",
+        "1, 1, AMUNT,    0, 1",
+        "1, 1, ESQUERRA, 1, 0"
+    })
+    void testMoureDataDriven(int fila, int columna, Direccio dir, int filaEsperada, int columnaEsperada) {
+        Posicio origen = new Posicio(fila, columna);
+
+        assertEquals(new Posicio(filaEsperada, columnaEsperada), origen.moure(dir));
+        // Posicio es immutable: l'origen no canvia
+        assertEquals(new Posicio(fila, columna), origen);
+    }
+
+    /**
+     * Cas de prova: Moure's fora del tauler per les vores superior i esquerra.
+     * Tecnica: Disseny per Contracte (la posicio resultant no pot ser negativa) +
+     * Caixa Negra - valors limit exteriors.
+     */
     @Test
-    void testMourePosicioBasic()
-    {
-    	//TEST PARTICIO EQUIVALENT VÀLIDA
-    	//testejar els 4 posibles moviments del enum Direccio
-    	
-    	Posicio origen = new Posicio(2, 2);
-    	
-    	//Direccio Amunt
-    	Posicio destiAmunt = origen.moure(Direccio.AMUNT);
-    	assertEquals(new Posicio(1,2), destiAmunt);
-    	
-    	//Direccio Avall
-    	Posicio destiAvall = origen.moure(Direccio.AVALL);
-    	assertEquals(new Posicio(3,2), destiAvall);
-    	
-    	//Direccio Esquerra
-    	Posicio destiEsquerra = origen.moure(Direccio.ESQUERRA);
-    	assertEquals(new Posicio(2,1), destiEsquerra);
-    	
-    	//Direccio Dreta
-    	Posicio destiDreta = origen.moure(Direccio.DRETA);
-    	assertEquals(new Posicio(2,3), destiDreta);
- 
+    void testMoureForaVoraContracte() {
+        assertThrows(IllegalArgumentException.class, () -> new Posicio(0, 3).moure(Direccio.AMUNT));
+        assertThrows(IllegalArgumentException.class, () -> new Posicio(3, 0).moure(Direccio.ESQUERRA));
     }
     
     /**
