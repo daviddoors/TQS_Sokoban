@@ -6,6 +6,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 /**
  * Implementacio real de NivellLoader que llegeix els nivells des de fitxers de text.
@@ -13,9 +15,11 @@ import java.util.List;
 public class NivellLoaderFitxer implements NivellLoader {
 
     private String directori;
+    private Map<Integer, Posicio> posicionsJugador;
 
     public NivellLoaderFitxer(String nomDirectori) {
         directori = nomDirectori;
+        posicionsJugador = new HashMap<>();
     }
 
     @Override
@@ -43,25 +47,28 @@ public class NivellLoaderFitxer implements NivellLoader {
             for (int c = 0; c < linia.length(); c++) {
                 char simbol = linia.charAt(c);
                 Posicio pos = new Posicio(f, c);
-                processarSimbol(simbol, pos, tauler);
+                processarSimbol(simbol, pos, idNivell, tauler);
             }
         }
         return tauler;
     }
     
-    private void processarSimbol(char simbol, Posicio pos, Tauler tauler) {
+    private void processarSimbol(char simbol, Posicio pos, int idNivell, Tauler tauler) {
         switch (simbol) {
             case '#':
                 tauler.setCasella(pos, new Casella(TipusCasella.PARET));
                 break;
             case '-':
             case ' ':
-            case '@':
             case '$':
             case 'R':
             case 'B':
             case 'G':
                 tauler.setCasella(pos, new Casella(TipusCasella.TERRA));
+                break;
+            case '@':
+                tauler.setCasella(pos, new Casella(TipusCasella.TERRA));
+                posicionsJugador.put(idNivell, pos);
                 break;
             case '.':
                 tauler.setCasella(pos, new Casella(TipusCasella.DESTI, ColorSokoban.CAP));
@@ -81,5 +88,13 @@ public class NivellLoaderFitxer implements NivellLoader {
             default:
                 break;
         }
+    }
+    
+    public Posicio getPosicioJugador(int idNivell) {
+        return posicionsJugador.get(idNivell);
+    }
+
+    public Map<Posicio, Caixa> getCaixes(int idNivell) {
+        return null;
     }
 }
