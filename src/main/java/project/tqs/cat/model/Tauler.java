@@ -50,16 +50,45 @@ public class Tauler {
         return dinsLimits;
     }
     
+    /**
+     * Retorna la casella situada a la posicio indicada.
+     *
+     * @pre pos != null && esPosicioValida(pos.getFila(), pos.getColumna())
+     * @post retorna la Casella emmagatzemada a la posicio
+     */
+    
     public Casella getCasella(Posicio pos) {
+    	if (pos == null) {
+            throw new IllegalArgumentException("La posicio no pot ser nul·la");
+        }
         int fila = pos.getFila();
         int columna = pos.getColumna();
+        if (!esPosicioValida(fila, columna)) {
+            throw new IllegalArgumentException("La posicio esta fora dels limits del tauler");
+        }
         Casella casella = graella[fila][columna];
         return casella;
     }
+    
+    /**
+     * Assigna una casella a la posicio indicada del tauler.
+     *
+     * @pre pos != null && novaCasella != null && esPosicioValida(pos.getFila(), pos.getColumna())
+     * @post getCasella(pos) == novaCasella
+     */
 
     public void setCasella(Posicio pos, Casella novaCasella) {
+    	if (pos == null) {
+            throw new IllegalArgumentException("La posicio no pot ser nul·la");
+        }
+        if (novaCasella == null) {
+            throw new IllegalArgumentException("La casella no pot ser nul·la");
+        }
         int fila = pos.getFila();
         int columna = pos.getColumna();
+        if (!esPosicioValida(fila, columna)) {
+            throw new IllegalArgumentException("La posicio esta fora dels limits del tauler");
+        }
         graella[fila][columna] = novaCasella;
     }
 }
