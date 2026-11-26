@@ -48,12 +48,17 @@ public class NivellLoaderFitxer implements NivellLoader {
         
         for (int f = 0; f < files; f++) {
             String linia = linies.get(f);
-            for (int c = 0; c < linia.length(); c++) {
-                char simbol = linia.charAt(c);
+            for (int c = 0; c < columnes; c++) {
                 Posicio pos = new Posicio(f, c);
-                processarSimbol(simbol, pos, idNivell, tauler, caixesNivell);
+                if (c < linia.length()) {
+                    char simbol = linia.charAt(c);
+                    processarSimbol(simbol, pos, idNivell, tauler, caixesNivell);
+                } else {
+                    tauler.setCasella(pos, new Casella(TipusCasella.PARET));
+                }
             }
         }
+        
         caixesPerNivell.put(idNivell, caixesNivell);
         return tauler;
     }
