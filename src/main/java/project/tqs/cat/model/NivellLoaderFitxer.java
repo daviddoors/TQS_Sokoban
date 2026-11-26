@@ -16,10 +16,12 @@ public class NivellLoaderFitxer implements NivellLoader {
 
     private String directori;
     private Map<Integer, Posicio> posicionsJugador;
+    private Map<Integer, Map<Posicio, Caixa>> caixesPerNivell;
 
     public NivellLoaderFitxer(String nomDirectori) {
         directori = nomDirectori;
         posicionsJugador = new HashMap<>();
+        caixesPerNivell = new HashMap<>();
     }
 
     @Override
@@ -42,18 +44,21 @@ public class NivellLoaderFitxer implements NivellLoader {
         }
 
         Tauler tauler = new Tauler(files, columnes);
+        Map<Posicio, Caixa> caixesNivell = new HashMap<>();
+        
         for (int f = 0; f < files; f++) {
             String linia = linies.get(f);
             for (int c = 0; c < linia.length(); c++) {
                 char simbol = linia.charAt(c);
                 Posicio pos = new Posicio(f, c);
-                processarSimbol(simbol, pos, idNivell, tauler);
+                processarSimbol(simbol, pos, idNivell, tauler, caixesNivell);
             }
         }
+        caixesPerNivell.put(idNivell, caixesNivell);
         return tauler;
     }
     
-    private void processarSimbol(char simbol, Posicio pos, int idNivell, Tauler tauler) {
+    private void processarSimbol(char simbol, Posicio pos, int idNivell, Tauler tauler, Map<Posicio, Caixa> caixesNivell) {
         switch (simbol) {
             case '#':
                 tauler.setCasella(pos, new Casella(TipusCasella.PARET));
@@ -95,6 +100,6 @@ public class NivellLoaderFitxer implements NivellLoader {
     }
 
     public Map<Posicio, Caixa> getCaixes(int idNivell) {
-        return null;
+    	return caixesPerNivell.get(idNivell);
     }
 }
