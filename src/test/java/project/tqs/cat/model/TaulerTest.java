@@ -120,4 +120,25 @@ public class TaulerTest {
         assertEquals(TipusCasella.TERRA, tauler.getCasella(new Posicio(1, 0)).getTipus());
         assertNotSame(tauler.getCasella(new Posicio(1, 1)), tauler.getCasella(new Posicio(1, 2)));
     }
+    
+
+    /**
+     * Cas de prova: Precondicions de getCasella i setCasella.
+     * Tecnica: Disseny per Contracte - posicio != null i dins del tauler, casella != null.
+     * Valors limit exteriors en un tauler 3x4: fila 3, columna 4.
+     */
+    @Test
+    void testCasellaContracte() {
+        Tauler tauler = new Tauler(3, 4);
+        Casella terra = new Casella(TipusCasella.TERRA);
+
+        assertThrows(IllegalArgumentException.class, () -> tauler.getCasella(null));
+        assertThrows(IllegalArgumentException.class, () -> tauler.getCasella(new Posicio(3, 0)));
+        assertThrows(IllegalArgumentException.class, () -> tauler.getCasella(new Posicio(0, 4)));
+
+        assertThrows(IllegalArgumentException.class, () -> tauler.setCasella(null, terra));
+        assertThrows(IllegalArgumentException.class, () -> tauler.setCasella(new Posicio(3, 0), terra));
+        assertThrows(IllegalArgumentException.class, () -> tauler.setCasella(new Posicio(0, 4), terra));
+        assertThrows(IllegalArgumentException.class, () -> tauler.setCasella(new Posicio(0, 0), null));
+    }
 }
