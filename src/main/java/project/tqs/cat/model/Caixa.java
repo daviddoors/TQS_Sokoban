@@ -5,9 +5,11 @@ package project.tqs.cat.model;
  */
 public class Caixa {
     private ColorSokoban color;
+    private boolean enfonsada;
 
     public Caixa(ColorSokoban nouColor) {
         color = nouColor;
+        enfonsada = false;
     }
 
     public ColorSokoban getColor() {
@@ -15,6 +17,10 @@ public class Caixa {
     }
 
     public boolean isEnfonsada() {
-        return false;
+        return enfonsada;
+    }
+    
+    public void enfonsar() {
+        enfonsada = true;
     }
 }
