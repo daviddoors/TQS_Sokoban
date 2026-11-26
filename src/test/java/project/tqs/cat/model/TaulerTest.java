@@ -61,4 +61,23 @@ public class TaulerTest {
         assertThrows(IllegalArgumentException.class, () -> new Tauler(5, -100));
         assertThrows(IllegalArgumentException.class, () -> new Tauler(-100, -100));
     }
+    
+
+    /**
+     * Cas de prova: Cobertura de decisio i condicio d'esPosicioValida.
+     * Tecnica: Caixa Blanca. La decisio te 4 condicions:
+     *   c1: fila >= 0   c2: fila < files   c3: columna >= 0   c4: columna < columnes
+     * Cada condicio pren el valor cert i fals, i la decisio tambe.
+     * Tauler 3x4 (no quadrat, per detectar si s'intercanvien files i columnes).
+     */
+    @Test
+    void testEsPosicioValidaDecisioCondicio() {
+        Tauler tauler = new Tauler(3, 4);
+        assertTrue(tauler.esPosicioValida(1, 1));    // c1=T c2=T c3=T c4=T -> T
+        assertFalse(tauler.esPosicioValida(-1, 1));  // c1=F                -> F
+        assertFalse(tauler.esPosicioValida(3, 1));   // c1=T c2=F           -> F
+        assertFalse(tauler.esPosicioValida(1, -1));  // c1=T c2=T c3=F      -> F
+        assertFalse(tauler.esPosicioValida(1, 4));   // c1=T c2=T c3=T c4=F -> F
+        assertTrue(tauler.esPosicioValida(2, 3));    // limits superiors valids
+    }
 }
