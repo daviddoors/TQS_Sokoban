@@ -38,6 +38,36 @@ public class NivellLoaderFitxer implements NivellLoader {
         }
 
         Tauler tauler = new Tauler(files, columnes);
+        for (int f = 0; f < files; f++) {
+            String linia = linies.get(f);
+            for (int c = 0; c < linia.length(); c++) {
+                char simbol = linia.charAt(c);
+                Posicio pos = new Posicio(f, c);
+                processarSimbol(simbol, pos, tauler);
+            }
+        }
         return tauler;
+    }
+    
+    private void processarSimbol(char simbol, Posicio pos, Tauler tauler) {
+        switch (simbol) {
+            case '#':
+                tauler.setCasella(pos, new Casella(TipusCasella.PARET));
+                break;
+            case '-':
+            case ' ':
+            case '@':
+            case '$':
+            case 'R':
+            case 'B':
+            case 'G':
+                tauler.setCasella(pos, new Casella(TipusCasella.TERRA));
+                break;
+            case 'O':
+                tauler.setCasella(pos, new Casella(TipusCasella.FORAT_BUIT));
+                break;
+            default:
+                break;
+        }
     }
 }
