@@ -109,4 +109,28 @@ class NivellLoaderFitxerTest {
         assertEquals(TipusCasella.PARET, tipus(t, 1, 4));
         assertEquals(TipusCasella.PARET, tipus(t, 2, 4));
     }
+    
+
+    /**
+     * Cas de prova: Errors de lectura i precondicions de NivellLoaderFitxer.
+     * Tecnica: Disseny per Contracte + Caixa Negra (particions no valides):
+     *  - constructor amb directori nul o buit -> IllegalArgumentException
+     *  - idNivell <= 0 -> IllegalArgumentException
+     *  - fitxer inexistent -> retorna null (segons el contracte de NivellLoader)
+     *  - fitxer buit (nivell7.txt) -> IllegalStateException
+     *  - fitxer sense jugador '@' (nivell8.txt) -> IllegalStateException
+     */
+    @Test
+    void testContracte() {
+        assertThrows(IllegalArgumentException.class, () -> new NivellLoaderFitxer(null));
+        assertThrows(IllegalArgumentException.class, () -> new NivellLoaderFitxer(""));
+        assertThrows(IllegalArgumentException.class, () -> new NivellLoaderFitxer("   "));
+        assertThrows(IllegalArgumentException.class, () -> loader.carregarNivell(0));
+        assertThrows(IllegalArgumentException.class, () -> loader.carregarNivell(-3));
+
+        assertNull(loader.carregarNivell(999));
+
+        assertThrows(IllegalStateException.class, () -> loader.carregarNivell(7));
+        assertThrows(IllegalStateException.class, () -> loader.carregarNivell(8));
+    }
 }
