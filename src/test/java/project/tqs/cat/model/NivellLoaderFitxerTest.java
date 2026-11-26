@@ -57,4 +57,56 @@ class NivellLoaderFitxerTest {
         assertEquals(ColorSokoban.VERMELL, caixes.get(new Posicio(2, 4)).getColor());
         assertEquals(ColorSokoban.CAP, caixes.get(new Posicio(3, 4)).getColor());
     }
+    
+    /**
+     * Cas de prova: Loop testing dels bucles aniuats.
+     *  - nivell2.txt  "@"                1 fila x 1 columna  (1 iteracio a cada bucle)
+     *  - nivell3.txt  "@$."              1 fila x 3 columnes (bucle extern 1, intern n)
+     *  - nivell4.txt  "@" "$" "."        3 files x 1 columna (bucle extern n, intern 1)
+     *  - nivell5.txt  "@$" ".$G"         2 files x 3 columnes (2 iteracions, files de mida diferent)
+     */
+    @Test
+    void testBuclesAniuats() {
+        Tauler t2 = loader.carregarNivell(2);
+        assertEquals(1, t2.getFiles());
+        assertEquals(1, t2.getColumnes());
+        assertEquals(new Posicio(0, 0), loader.getPosicioJugador(2));
+        assertTrue(loader.getCaixes(2).isEmpty());
+
+        Tauler t3 = loader.carregarNivell(3);
+        assertEquals(1, t3.getFiles());
+        assertEquals(3, t3.getColumnes());
+        assertEquals(TipusCasella.DESTI, tipus(t3, 0, 2));
+        assertEquals(1, loader.getCaixes(3).size());
+
+        Tauler t4 = loader.carregarNivell(4);
+        assertEquals(3, t4.getFiles());
+        assertEquals(1, t4.getColumnes());
+        assertEquals(TipusCasella.DESTI, tipus(t4, 2, 0));
+        assertNotNull(loader.getCaixes(4).get(new Posicio(1, 0)));
+
+        Tauler t5 = loader.carregarNivell(5);
+        assertEquals(2, t5.getFiles());
+        assertEquals(3, t5.getColumnes());
+        assertEquals(TipusCasella.PARET, tipus(t5, 0, 2));   // fila curta completada amb PARET
+        assertEquals(TipusCasella.DESTI, tipus(t5, 1, 0));
+        assertEquals(3, loader.getCaixes(5).size());
+        assertEquals(ColorSokoban.VERD, loader.getCaixes(5).get(new Posicio(1, 2)).getColor());
+    }
+
+    /**
+     * Cas de prova: Files de longitud diferent (nivell6.txt):
+     *   #####
+     *   #@-#
+     *   ####
+     * Tecnica: Caixa Negra - valor limit (fila mes curta que la mes llarga).
+     */
+    @Test
+    void testFilesDeMidaDiferent() {
+        Tauler t = loader.carregarNivell(6);
+        assertEquals(3, t.getFiles());
+        assertEquals(5, t.getColumnes());
+        assertEquals(TipusCasella.PARET, tipus(t, 1, 4));
+        assertEquals(TipusCasella.PARET, tipus(t, 2, 4));
+    }
 }
