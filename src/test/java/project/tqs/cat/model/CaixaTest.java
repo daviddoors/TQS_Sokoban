@@ -1,0 +1,26 @@
+package project.tqs.cat.model;
+
+// Tests fets amb l'ajuda de Claude (IA, Anthropic).
+
+import static org.junit.jupiter.api.Assertions.*;
+import static project.tqs.cat.model.ColorSokoban.*;
+
+import org.junit.jupiter.api.Test;
+
+class CaixaTest {
+
+    // ===================== Commit 1 (fase vermella) =====================
+
+    /**
+     * Cas de prova: Una caixa nova te el color indicat i no esta enfonsada.
+     * Tecnica: Caixa Negra - Particions Equivalents (una per color).
+     */
+    @Test
+    void testCaixaNova() {
+        assertEquals(VERMELL, new Caixa(VERMELL).getColor());
+        assertEquals(BLAU, new Caixa(BLAU).getColor());
+        assertEquals(VERD, new Caixa(VERD).getColor());
+        assertEquals(CAP, new Caixa(CAP).getColor());
+        assertFalse(new Caixa(CAP).isEnfonsada());
+    }
+}
