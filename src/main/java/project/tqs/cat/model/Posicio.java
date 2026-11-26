@@ -76,4 +76,10 @@ public class Posicio {
     	
     	
     }
+    
+    @Override
+    public int hashCode() {
+        int codi = fila + columna;
+        return codi;
+    }
 }
