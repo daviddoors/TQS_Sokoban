@@ -1,4 +1,5 @@
 package project.tqs.cat.model;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -39,5 +40,21 @@ class NivellLoaderFitxerTest {
         assertEquals(TipusCasella.FORAT_BUIT, tipus(t, 3, 2));
         assertEquals(TipusCasella.TERRA, tipus(t, 1, 1));
         assertEquals(TipusCasella.TERRA, tipus(t, 1, 3));
+    }
+    
+    /**
+     * Cas de prova: Posicio del jugador i caixes del nivell tipic.
+     * Tecnica: Caixa Negra - particions dels simbols @, $, R.
+     */
+    @Test
+    void testJugadorICaixes() {
+        loader.carregarNivell(1);
+
+        assertEquals(new Posicio(1, 1), loader.getPosicioJugador(1));
+        Map<Posicio, Caixa> caixes = loader.getCaixes(1);
+        assertEquals(3, caixes.size());
+        assertEquals(ColorSokoban.CAP, caixes.get(new Posicio(1, 3)).getColor());
+        assertEquals(ColorSokoban.VERMELL, caixes.get(new Posicio(2, 4)).getColor());
+        assertEquals(ColorSokoban.CAP, caixes.get(new Posicio(3, 4)).getColor());
     }
 }
