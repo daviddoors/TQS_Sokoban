@@ -100,4 +100,16 @@ class SokobanControllerTest {
         assertThrows(IllegalArgumentException.class, () -> controller.processarOrdre(null));
         assertThrows(IllegalArgumentException.class, () -> controller.processarOrdre("   "));
     }
+    
+    @Test
+    void testProcessarOrdreDesferSenseMovimentsMostraMissatge() {
+        Tauler tauler = new Tauler(4, 4);
+        loaderMock.afegirNivell(1, tauler);
+        when(historialMock.desferUltimMoviment()).thenReturn(null);
+
+        controller.iniciarJoc(1);
+        controller.processarOrdre("DESFER");
+
+        verify(vistaMock).mostrarMissatge("No hi ha cap moviment per desfer");
+    }
 }
