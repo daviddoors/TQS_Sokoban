@@ -67,4 +67,17 @@ class SokobanControllerTest {
 
         verify(vistaMock, times(2)).dibuixarTauler(eq(tauler), any(), any());
     }
+    
+    @Test
+    void testProcessarOrdreFinalitzarMostraVictoria() {
+        Tauler tauler = new Tauler(4, 4);
+        loaderMock.afegirNivell(1, tauler);
+        when(historialMock.getQuantitatPassos()).thenReturn(7);
+        when(repoMock.desarPuntuacio(1, 7, "Jugador1")).thenReturn(true);
+
+        controller.iniciarJoc(1);
+        controller.processarOrdre("FINALITZAR");
+
+        verify(vistaMock).mostrarVictoria(7);
+    }
 }
