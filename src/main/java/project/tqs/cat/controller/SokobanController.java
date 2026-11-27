@@ -9,6 +9,9 @@ public class SokobanController {
     private VistaSokoban vista;
 
     public SokobanController(JocSokoban jocModel, VistaSokoban vistaSokoban) {
+    	if (jocModel == null || vistaSokoban == null) {
+            throw new IllegalArgumentException("El model i la vista no poden ser nuls");
+        }
         model = jocModel;
         vista = vistaSokoban;
     }
@@ -19,6 +22,9 @@ public class SokobanController {
     }
     
     public void processarOrdre(String ordre) {
+    	if (ordre == null || ordre.isBlank()) {
+            throw new IllegalArgumentException("L'ordre no pot ser nul·la o buida");
+        }
         if ("DESFER".equals(ordre)) {
             boolean desfet = model.desferMoviment();
             if (desfet) {
