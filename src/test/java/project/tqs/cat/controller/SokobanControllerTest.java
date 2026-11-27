@@ -24,6 +24,11 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 import project.tqs.cat.model.Direccio;
 
+/**
+ * Suite de proves unitaries per a SokobanController.
+ * Aplica Mockito sobre VistaSokoban (Mock 5) per verificar les interaccions amb la vista.
+ */
+
 @ExtendWith(MockitoExtension.class)
 class SokobanControllerTest {
 
@@ -46,6 +51,11 @@ class SokobanControllerTest {
         model = new JocSokoban(loaderMock, audioMock, repoMock, historialMock);
         controller = new SokobanController(model, vistaMock);
     }
+    
+    /**
+     * Cas de prova: Iniciar un nivell valid actualitza la vista dibuixant el tauler.
+     * Tecnica: Particio equivalent valida i verificacio d'interaccio amb Mockito.
+     */
 
     @Test
     void testIniciarJocDibuixaTauler() {
@@ -56,6 +66,11 @@ class SokobanControllerTest {
 
         verify(vistaMock).dibuixarTauler(eq(tauler), any(), any());
     }
+    
+    /**
+     * Cas de prova: Processar l'ordre DESFER amb moviments previs redibuixa el tauler.
+     * Tecnica: Cobertura de decisions (branca desfet == true) i verify(..., times(2)).
+     */
     
     @Test
     void testProcessarOrdreDesferActualitzaVista() {
@@ -68,6 +83,11 @@ class SokobanControllerTest {
 
         verify(vistaMock, times(2)).dibuixarTauler(eq(tauler), any(), any());
     }
+    
+    /**
+     * Cas de prova: Processar l'ordre FINALITZAR desant la puntuacio mostra la victoria.
+     * Tecnica: Cobertura de decisions (branca desat == true) i verificacio amb Mockito.
+     */
     
     @Test
     void testProcessarOrdreFinalitzarMostraVictoria() {
@@ -82,6 +102,11 @@ class SokobanControllerTest {
         verify(vistaMock).mostrarVictoria(7);
     }
     
+    /**
+     * Cas de prova: Processar una ordre no reconeguda mostra un missatge d'avis a la vista.
+     * Tecnica: Particio equivalent invalida (ordre desconeguda) i cobertura de branca else.
+     */
+    
     @Test
     void testProcessarOrdreDesconegudaMostraMissatge() {
         Tauler tauler = new Tauler(4, 4);
@@ -93,6 +118,11 @@ class SokobanControllerTest {
         verify(vistaMock).mostrarMissatge("Ordre no reconeguda: SALTAR");
     }
     
+    /**
+     * Cas de prova: Validacio de precondicions de Programacio per Contracte.
+     * Tecnica: Valors frontera / entrades nul·les o en blanc.
+     */
+    
     @Test
     void testContracteConstructorIPrecondicionsOrdre() {
         assertThrows(IllegalArgumentException.class, () -> new SokobanController(null, vistaMock));
@@ -100,6 +130,11 @@ class SokobanControllerTest {
         assertThrows(IllegalArgumentException.class, () -> controller.processarOrdre(null));
         assertThrows(IllegalArgumentException.class, () -> controller.processarOrdre("   "));
     }
+    
+    /**
+     * Cas de prova: Processar DESFER sense moviments previs informa l'usuari.
+     * Tecnica: Cobertura de decisions (branca desfet == false).
+     */
     
     @Test
     void testProcessarOrdreDesferSenseMovimentsMostraMissatge() {
@@ -112,6 +147,11 @@ class SokobanControllerTest {
 
         verify(vistaMock).mostrarMissatge("No hi ha cap moviment per desfer");
     }
+    
+    /**
+     * Cas de prova: Processar FINALITZAR quan falla el repositori mostra missatge d'error.
+     * Tecnica: Cobertura de decisions (branca desat == false) i simulacio d'error.
+     */
     
     @Test
     void testProcessarOrdreFinalitzarErrorDesarMostraMissatge() {
