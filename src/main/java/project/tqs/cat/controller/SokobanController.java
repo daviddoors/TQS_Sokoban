@@ -3,10 +3,22 @@ package project.tqs.cat.controller;
 import project.tqs.cat.model.JocSokoban;
 import project.tqs.cat.view.VistaSokoban;
 
+/**
+ * Controlador principal del joc Sokoban.
+ * Coordina la comunicacio entre el model (JocSokoban) i la vista (VistaSokoban).
+ */
+
 public class SokobanController {
 
     private JocSokoban model;
     private VistaSokoban vista;
+    
+    /**
+     * Construeix el controlador amb el model i la vista indicats.
+     *
+     * @param jocModel instancia del model del joc
+     * @param vistaSokoban instancia de la vista del joc
+     */
 
     public SokobanController(JocSokoban jocModel, VistaSokoban vistaSokoban) {
     	if (jocModel == null || vistaSokoban == null) {
@@ -16,11 +28,21 @@ public class SokobanController {
         vista = vistaSokoban;
     }
 
+    /**
+     * Inicia un nivell al model i actualitza la vista dibuixant el tauler inicial.
+     *
+     * @param idNivell identificador del nivell a carregar
+     */
     public void iniciarJoc(int idNivell) {
         model.iniciarNivell(idNivell);
         vista.dibuixarTauler(model.getTauler(), null, null);
     }
     
+    /**
+     * Processa una ordre de l'usuari i actualitza el model i la vista en consequencia.
+     *
+     * @param ordre comanda rebuda ("DESFER", "FINALITZAR", etc.)
+     */
     public void processarOrdre(String ordre) {
     	if (ordre == null || ordre.isBlank()) {
             throw new IllegalArgumentException("L'ordre no pot ser nul·la o buida");
