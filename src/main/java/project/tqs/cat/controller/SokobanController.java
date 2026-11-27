@@ -27,5 +27,14 @@ public class SokobanController {
                 vista.mostrarMissatge("No hi ha cap moviment per desfer");
             }
         }
+        
+        else if ("FINALITZAR".equals(ordre)) {
+            boolean desat = model.finalitzarPartida("Jugador1");
+            if (desat) {
+                vista.mostrarVictoria(model.getMoviments());
+            } else {
+                vista.mostrarMissatge("Error en desar la puntuacio");
+            }
+        }
     }
 }
