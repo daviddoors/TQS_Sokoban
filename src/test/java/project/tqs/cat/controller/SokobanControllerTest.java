@@ -80,4 +80,15 @@ class SokobanControllerTest {
 
         verify(vistaMock).mostrarVictoria(7);
     }
+    
+    @Test
+    void testProcessarOrdreDesconegudaMostraMissatge() {
+        Tauler tauler = new Tauler(4, 4);
+        loaderMock.afegirNivell(1, tauler);
+
+        controller.iniciarJoc(1);
+        controller.processarOrdre("SALTAR");
+
+        verify(vistaMock).mostrarMissatge("Ordre no reconeguda: SALTAR");
+    }
 }
