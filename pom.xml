@@ -37,6 +37,9 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.2.5</version>
+        <configuration>
+         <argLine>-Dnet.bytebuddy.experimental=true</argLine>
+   	    </configuration>
       </plugin>
 
       <!-- Criteri CI: Regla de qualitat de codi (Checkstyle: mida maxima de linia 120 caracters) -->
