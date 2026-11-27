@@ -17,4 +17,15 @@ public class SokobanController {
         model.iniciarNivell(idNivell);
         vista.dibuixarTauler(model.getTauler(), null, null);
     }
+    
+    public void processarOrdre(String ordre) {
+        if ("DESFER".equals(ordre)) {
+            boolean desfet = model.desferMoviment();
+            if (desfet) {
+                vista.dibuixarTauler(model.getTauler(), null, null);
+            } else {
+                vista.mostrarMissatge("No hi ha cap moviment per desfer");
+            }
+        }
+    }
 }
