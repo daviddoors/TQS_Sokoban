@@ -36,5 +36,9 @@ public class SokobanController {
                 vista.mostrarMissatge("Error en desar la puntuacio");
             }
         }
+        
+        else {
+            vista.mostrarMissatge("Ordre no reconeguda: " + ordre);
+        }
     }
 }
