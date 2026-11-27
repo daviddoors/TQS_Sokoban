@@ -112,4 +112,17 @@ class SokobanControllerTest {
 
         verify(vistaMock).mostrarMissatge("No hi ha cap moviment per desfer");
     }
+    
+    @Test
+    void testProcessarOrdreFinalitzarErrorDesarMostraMissatge() {
+        Tauler tauler = new Tauler(4, 4);
+        loaderMock.afegirNivell(1, tauler);
+        when(historialMock.getQuantitatPassos()).thenReturn(3);
+        when(repoMock.desarPuntuacio(1, 3, "Jugador1")).thenReturn(false);
+
+        controller.iniciarJoc(1);
+        controller.processarOrdre("FINALITZAR");
+
+        verify(vistaMock).mostrarMissatge("Error en desar la puntuacio");
+    }
 }
