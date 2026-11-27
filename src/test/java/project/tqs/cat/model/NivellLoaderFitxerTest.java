@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.mock;
+import project.tqs.cat.model.mocks.AudioPlayerMock;
 
 class NivellLoaderFitxerTest {
 
@@ -132,5 +134,26 @@ class NivellLoaderFitxerTest {
 
         assertThrows(IllegalStateException.class, () -> loader.carregarNivell(7));
         assertThrows(IllegalStateException.class, () -> loader.carregarNivell(8));
+    }
+    
+
+    /**
+     * Cas de prova: Integracio real entre NivellLoaderFitxer i JocSokoban.
+     * Tecnica: Prova d'integracio (substituint el mock del loader per la implementacio real).
+     */
+    @Test
+    void testIntegracioAmbJocSokoban() {
+        AudioPlayerMock audioMock = new AudioPlayerMock();
+        ScoreRepository repoMock = mock(ScoreRepository.class);
+        HistorialMoviments historialMock = mock(HistorialMoviments.class);
+
+        JocSokoban joc = new JocSokoban(loader, audioMock, repoMock, historialMock);
+        joc.iniciarNivell(1);
+
+        assertEquals(1, joc.getNivellActual());
+        assertNotNull(joc.getTauler());
+        assertEquals(5, joc.getTauler().getFiles());
+        assertEquals(7, joc.getTauler().getColumnes());
+        assertEquals(TipusCasella.DESTI, joc.getTauler().getCasella(new Posicio(1, 5)).getTipus());
     }
 }
