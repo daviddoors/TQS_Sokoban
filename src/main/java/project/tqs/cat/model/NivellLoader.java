@@ -14,4 +14,24 @@ public interface NivellLoader {
      * @return el tauler del nivell, o null si el nivell no existeix
      */
     Tauler carregarNivell(int idNivell);
+    
+    /**
+     * Retorna la posicio inicial del jugador al nivell carregat.
+     *
+     * @param idNivell identificador del nivell
+     * @return posicio del jugador, o null si no s'ha definit
+     */
+    default Posicio getPosicioJugador(int idNivell) {
+        return null;
+    }
+
+    /**
+     * Retorna el mapa de caixes del nivell carregat.
+     *
+     * @param idNivell identificador del nivell
+     * @return mapa posicio-caixa, o null si no n'hi ha
+     */
+    default Map<Posicio, Caixa> getCaixes(int idNivell) {
+        return null;
+    }
 }
