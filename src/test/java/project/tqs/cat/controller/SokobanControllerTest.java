@@ -19,6 +19,10 @@ import project.tqs.cat.model.mocks.AudioPlayerMock;
 import project.tqs.cat.model.mocks.NivellLoaderMock;
 import project.tqs.cat.view.VistaSokoban;
 
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.when;
+import project.tqs.cat.model.Direccio;
+
 @ExtendWith(MockitoExtension.class)
 class SokobanControllerTest {
 
@@ -50,5 +54,17 @@ class SokobanControllerTest {
         controller.iniciarJoc(1);
 
         verify(vistaMock).dibuixarTauler(eq(tauler), any(), any());
+    }
+    
+    @Test
+    void testProcessarOrdreDesferActualitzaVista() {
+        Tauler tauler = new Tauler(4, 4);
+        loaderMock.afegirNivell(1, tauler);
+        when(historialMock.desferUltimMoviment()).thenReturn(Direccio.AMUNT);
+
+        controller.iniciarJoc(1);
+        controller.processarOrdre("DESFER");
+
+        verify(vistaMock, times(2)).dibuixarTauler(eq(tauler), any(), any());
     }
 }
