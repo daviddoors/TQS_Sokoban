@@ -1,4 +1,5 @@
 package project.tqs.cat.controller;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -90,5 +91,13 @@ class SokobanControllerTest {
         controller.processarOrdre("SALTAR");
 
         verify(vistaMock).mostrarMissatge("Ordre no reconeguda: SALTAR");
+    }
+    
+    @Test
+    void testContracteConstructorIPrecondicionsOrdre() {
+        assertThrows(IllegalArgumentException.class, () -> new SokobanController(null, vistaMock));
+        assertThrows(IllegalArgumentException.class, () -> new SokobanController(model, null));
+        assertThrows(IllegalArgumentException.class, () -> controller.processarOrdre(null));
+        assertThrows(IllegalArgumentException.class, () -> controller.processarOrdre("   "));
     }
 }
