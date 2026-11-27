@@ -104,7 +104,8 @@ public class NivellLoaderFitxer implements NivellLoader {
         return tauler;
     }
     
-    private void processarSimbol(char simbol, Posicio pos, int idNivell, Tauler tauler, Map<Posicio, Caixa> caixesNivell) {
+    private void processarSimbol(char simbol, Posicio pos, int idNivell, Tauler tauler, Map<Posicio, 
+    		Caixa> caixesNivell) {
         switch (simbol) {
             case '#':
                 tauler.setCasella(pos, new Casella(TipusCasella.PARET));
