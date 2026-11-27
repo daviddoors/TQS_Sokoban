@@ -1,0 +1,54 @@
+package project.tqs.cat.controller;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import project.tqs.cat.model.HistorialMoviments;
+import project.tqs.cat.model.JocSokoban;
+import project.tqs.cat.model.ScoreRepository;
+import project.tqs.cat.model.Tauler;
+import project.tqs.cat.model.mocks.AudioPlayerMock;
+import project.tqs.cat.model.mocks.NivellLoaderMock;
+import project.tqs.cat.view.VistaSokoban;
+
+@ExtendWith(MockitoExtension.class)
+class SokobanControllerTest {
+
+    @Mock
+    private VistaSokoban vistaMock;
+
+    private NivellLoaderMock loaderMock;
+    private AudioPlayerMock audioMock;
+    private ScoreRepository repoMock;
+    private HistorialMoviments historialMock;
+    private JocSokoban model;
+    private SokobanController controller;
+
+    @BeforeEach
+    void setUp() {
+        loaderMock = new NivellLoaderMock();
+        audioMock = new AudioPlayerMock();
+        repoMock = mock(ScoreRepository.class);
+        historialMock = mock(HistorialMoviments.class);
+        model = new JocSokoban(loaderMock, audioMock, repoMock, historialMock);
+        controller = new SokobanController(model, vistaMock);
+    }
+
+    @Test
+    void testIniciarJocDibuixaTauler() {
+        Tauler tauler = new Tauler(4, 4);
+        loaderMock.afegirNivell(1, tauler);
+
+        controller.iniciarJoc(1);
+
+        verify(vistaMock).dibuixarTauler(eq(tauler), any(), any());
+    }
+}
