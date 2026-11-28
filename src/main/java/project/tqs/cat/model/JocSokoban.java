@@ -171,11 +171,17 @@ public class JocSokoban {
             if (!tauler.esPosicioValida(destiCaixa.getFila(), destiCaixa.getColumna())) {
                 return false;
             }
-            if (!tauler.getCasella(destiCaixa).esTransitable() || caixes.containsKey(destiCaixa)) {
-                return false;
+            Casella casellaDestiCaixa = tauler.getCasella(destiCaixa);
+            if (casellaDestiCaixa.getTipus() == TipusCasella.FORAT_BUIT) {
+                caixes.remove(desti);
+                tauler.setCasella(destiCaixa, new Casella(TipusCasella.FORAT_OMPLERT));
+            } else {
+                if (!casellaDestiCaixa.esTransitable() || caixes.containsKey(destiCaixa)) {
+                    return false;
+                }
+                Caixa caixa = caixes.remove(desti);
+                caixes.put(destiCaixa, caixa);
             }
-            Caixa caixa = caixes.remove(desti);
-            caixes.put(destiCaixa, caixa);
         }
         posicioJugador = desti;
         historial.registrarMoviment(dir);
