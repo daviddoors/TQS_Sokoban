@@ -157,6 +157,36 @@ class NivellLoaderFitxerTest {
         assertEquals(TipusCasella.DESTI, joc.getTauler().getCasella(new Posicio(1, 5)).getTipus());
     }
     
+    /**
+     * Cas de prova: Loop testing del bucle simple que calcula la linia mes llarga
+     * (for (int i = 0; i < files; i++) { if (llargada > columnes) ... }).
+     * Tecnica: Caixa Blanca - loop testing de bucle simple.
+     *  - 0 iteracions: no es pot donar. Un fitxer sense linies (nivell7.txt)
+     *    llança IllegalStateException a l'if (linies.isEmpty()) abans del bucle.
+     *  - 1 iteracio:  nivell2.txt  "@"                      -> 1 columna
+     *  - 2 iteracions: nivell5.txt "@" / ".$G"              -> 3 (la mes llarga es l'ultima)
+     *  - m = 3:       nivell6.txt  5 / 4 / 4 caracters       -> 5 (la mes llarga es la primera)
+     *  - n = 5:       nivell1.txt  totes de 7 caracters      -> 7 (empats: l'if nomes es cert la 1a vegada)
+     *  - n = 5:       nivell9.txt  3 / 3 / 6 / 3 / 3          -> 6 (la mes llarga es la del mig)
+     * Les files mes curtes que la mes llarga es completen amb PARET.
+     * El bucle no te un maxim d'iteracions, de manera que no hi ha casos n-1, n, n+1.
+     */
+    @Test
+    void testLoopSimpleLiniaMesLlarga() {
+        assertEquals(1, loader.carregarNivell(2).getColumnes());
+        assertEquals(3, loader.carregarNivell(5).getColumnes());
+        assertEquals(5, loader.carregarNivell(6).getColumnes());
+        assertEquals(7, loader.carregarNivell(1).getColumnes());
+
+        Tauler t9 = loader.carregarNivell(9);
+        assertEquals(5, t9.getFiles());
+        assertEquals(6, t9.getColumnes());
+        assertEquals(TipusCasella.TERRA, tipus(t9, 2, 5));
+        assertEquals(TipusCasella.PARET, tipus(t9, 0, 6));
+        assertEquals(TipusCasella.PARET, tipus(t9, 4, 6));
+        assertEquals(new Posicio(1, 1), loader.getPosicioJugador(9));
+    }
+
     @Test
     void testCarregarTotsElsVuitNivellsValids() {
         NivellLoaderFitxer loader = new NivellLoaderFitxer("src/main/resources/nivells");
