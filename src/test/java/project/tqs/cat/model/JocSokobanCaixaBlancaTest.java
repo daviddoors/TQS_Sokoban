@@ -211,7 +211,7 @@ class JocSokobanCaixaBlancaTest {
     @Test
     void testEmpenyerCaixaContraCaixaCamiP8() {
         Posicio caixa1 = new Posicio(1, 2);
-        Posicio caixa2 = new Posicio(1, 4);
+        Posicio caixa2 = new Posicio(1, 3);
         Map<Posicio, Caixa> caixes = new HashMap<>();
         caixes.put(caixa1, new Caixa(ColorSokoban.CAP));
         caixes.put(caixa2, new Caixa(ColorSokoban.VERMELL));
