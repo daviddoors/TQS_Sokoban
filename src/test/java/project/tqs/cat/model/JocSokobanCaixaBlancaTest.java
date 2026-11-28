@@ -137,4 +137,25 @@ class JocSokobanCaixaBlancaTest {
         assertEquals(cantonada, joc.getPosicioJugador());
         verify(historial, never()).registrarMoviment(any());
     }
+
+    /**
+     * Cas de prova: el desti del jugador es una paret o un forat buit.
+     * Tecnica: Caixa Blanca - path coverage, cami P3 (una particio per
+     * cada tipus no transitable).
+     * Resultat esperat: retorna false i el jugador no es mou.
+     */
+    @Test
+    void testMoureJugadorCasellaNoTransitableCamiP3() {
+        Tauler tauler = new Tauler(3, 3);
+        tauler.setCasella(new Posicio(1, 2), new Casella(TipusCasella.PARET));
+        tauler.setCasella(new Posicio(0, 1), new Casella(TipusCasella.FORAT_BUIT));
+        Posicio inici = new Posicio(1, 1);
+        carregar(tauler, inici, new HashMap<>());
+
+        assertFalse(joc.moureJugador(Direccio.DRETA));
+        assertFalse(joc.moureJugador(Direccio.ESQUERRA));
+
+        assertEquals(inici, joc.getPosicioJugador());
+        verify(historial, never()).registrarMoviment(any());
+    }
 }
