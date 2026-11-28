@@ -78,5 +78,29 @@ class CasellaTest {
         assertThrows(IllegalStateException.class, () -> new Casella(FORAT_OMPLERT).omplirForat());
         assertThrows(IllegalStateException.class, () -> new Casella(DESTI).omplirForat());
     }
+    
+    /**
+     * Cas de prova: Combinacio de parametres (TipusCasella x ColorSokoban) al constructor.
+     * Tecnica: Caixa Negra - Pairwise testing (redueix les 5x4=20 combinacions a un conjunt
+     * minim representatiu que cobreix cada tipus de casella i cada color valid/invalid).
+     */
+    @Test
+    void testConstructorPairwiseTipusIColor() {
+        // Combinacions valides (DESTI amb qualsevol color, o qualsevol tipus amb CAP)
+        assertEquals(VERMELL, new Casella(DESTI, VERMELL).getColorDesti());
+        assertEquals(BLAU, new Casella(DESTI, BLAU).getColorDesti());
+        assertEquals(VERD, new Casella(DESTI, VERD).getColorDesti());
+        assertEquals(CAP, new Casella(DESTI, CAP).getColorDesti());
+        assertEquals(CAP, new Casella(TERRA, CAP).getColorDesti());
+        assertEquals(CAP, new Casella(PARET, CAP).getColorDesti());
+        assertEquals(CAP, new Casella(FORAT_BUIT, CAP).getColorDesti());
+        assertEquals(CAP, new Casella(FORAT_OMPLERT, CAP).getColorDesti());
+
+        // Combinacions invalides (casella no DESTI amb color != CAP)
+        assertThrows(IllegalArgumentException.class, () -> new Casella(TERRA, VERMELL));
+        assertThrows(IllegalArgumentException.class, () -> new Casella(PARET, BLAU));
+        assertThrows(IllegalArgumentException.class, () -> new Casella(FORAT_BUIT, VERD));
+        assertThrows(IllegalArgumentException.class, () -> new Casella(FORAT_OMPLERT, VERMELL));
+    }
 
 }
