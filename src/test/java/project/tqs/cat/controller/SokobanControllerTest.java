@@ -1,4 +1,5 @@
 package project.tqs.cat.controller;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -16,6 +17,7 @@ import project.tqs.cat.model.HistorialMoviments;
 import project.tqs.cat.model.JocSokoban;
 import project.tqs.cat.model.ScoreRepository;
 import project.tqs.cat.model.Tauler;
+import project.tqs.cat.model.TipusCasella;
 import project.tqs.cat.model.mocks.AudioPlayerMock;
 import project.tqs.cat.model.mocks.NivellLoaderMock;
 import project.tqs.cat.view.VistaSokoban;
@@ -28,6 +30,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import project.tqs.cat.model.Caixa;
+import project.tqs.cat.model.Casella;
+import project.tqs.cat.model.ColorSokoban;
 import project.tqs.cat.model.Posicio;
 
 /**
@@ -187,5 +191,22 @@ class SokobanControllerTest {
         controller.processarOrdre("DRETA");
 
         verify(vistaMock).dibuixarTauler(eq(tauler), eq(new Posicio(1, 2)), any());
+    }
+    
+    @Test
+    void testCompletarNivellAvancaAlSeguentNivell() {
+        Tauler tauler1 = new Tauler(3, 5);
+        tauler1.setCasella(new Posicio(1, 3), new Casella(TipusCasella.DESTI));
+        Map<Posicio, Caixa> caixes1 = new HashMap<>();
+        caixes1.put(new Posicio(1, 2), new Caixa(ColorSokoban.CAP));
+        loaderMock.afegirNivellComplet(1, tauler1, new Posicio(1, 1), caixes1);
+
+        Tauler tauler2 = new Tauler(4, 4);
+        loaderMock.afegirNivellComplet(2, tauler2, new Posicio(1, 1), new HashMap<>());
+
+        controller.iniciarJoc(1);
+        controller.processarOrdre("DRETA");
+
+        assertEquals(2, model.getNivellActual());
     }
 }
