@@ -165,4 +165,21 @@ class SokobanControllerTest {
 
         verify(vistaMock).mostrarMissatge("Error en desar la puntuacio");
     }
+    
+    /**
+     * Cas de prova: Processar una ordre de moviment valid redibuixa el tauler amb la nova posicio.
+     * Tecnica: Verificacio d'interaccio amb Mockito en moure el jugador.
+     */
+    @Test
+    void testProcessarOrdreMovimentRedibuixaTauler() {
+        Tauler tauler = new Tauler(4, 4);
+        Posicio inici = new Posicio(1, 1);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        loaderMock.afegirNivellComplet(1, tauler, inici, caixes);
+
+        controller.iniciarJoc(1);
+        controller.processarOrdre("DRETA");
+
+        verify(vistaMock).dibuixarTauler(eq(tauler), eq(new Posicio(1, 2)), any());
+    }
 }
