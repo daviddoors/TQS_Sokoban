@@ -183,7 +183,8 @@ public class JocSokoban {
     }
     
     /**
-     * Comprova si totes les caixes del nivell estan situades sobre un desti.
+     * Comprova si totes les caixes del nivell estan situades sobre un desti
+     * del seu mateix color.
      *
      * @return true si el nivell esta completat
      */
@@ -192,11 +193,21 @@ public class JocSokoban {
         if (caixes.isEmpty()) {
             return false;
         }
-        for (Posicio pos : caixes.keySet()) {
-            if (tauler.getCasella(pos).getTipus() != TipusCasella.DESTI) {
+        for (Map.Entry<Posicio, Caixa> entrada : caixes.entrySet()) {
+            Casella casella = tauler.getCasella(entrada.getKey());
+            if (casella.getTipus() != TipusCasella.DESTI) {
+                return false;
+            }
+            ColorSokoban colorCaixa = entrada.getValue().getColor();
+            ColorSokoban colorDesti = casella.getColorDesti();
+            if (colorCaixa != ColorSokoban.CAP
+                    && colorDesti != ColorSokoban.CAP
+                    && colorCaixa != colorDesti) {
                 return false;
             }
         }
         return true;
     }
+    
+    
 }
