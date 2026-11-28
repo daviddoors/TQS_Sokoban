@@ -156,4 +156,15 @@ class NivellLoaderFitxerTest {
         assertEquals(7, joc.getTauler().getColumnes());
         assertEquals(TipusCasella.DESTI, joc.getTauler().getCasella(new Posicio(1, 5)).getTipus());
     }
+    
+    @Test
+    void testCarregarTotsElsVuitNivellsValids() {
+        NivellLoaderFitxer loader = new NivellLoaderFitxer("src/main/resources/nivells");
+        for (int id = 1; id <= 8; id++) {
+            Tauler tauler = loader.carregarNivell(id);
+            assertNotNull(tauler, "El nivell " + id + " hauria d'existir");
+            assertNotNull(loader.getPosicioJugador(id), "El nivell " + id + " ha de tenir jugador");
+            assertFalse(loader.getCaixes(id).isEmpty(), "El nivell " + id + " ha de tenir caixes");
+        }
+    }
 }
