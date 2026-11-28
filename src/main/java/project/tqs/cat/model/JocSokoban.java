@@ -189,8 +189,8 @@ public class JocSokoban {
         boolean foratOmplert = false;
         
         if (caixes.containsKey(desti)) {
-            destiCaixa = desti.moure(dir);
-            if (!tauler.esPosicioValida(destiCaixa.getFila(), destiCaixa.getColumna())) {
+            destiCaixa = posicioVeina(posicioJugador, dir);
+            if (destiCaixa == null) {
                 return false;
             }
             Casella casellaDestiCaixa = tauler.getCasella(destiCaixa);
