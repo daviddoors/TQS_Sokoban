@@ -236,4 +236,104 @@ class JocSokobanCaixaBlancaTest {
         assertEquals(ColorSokoban.VERMELL, joc.getCaixes().get(caixa2).getColor());
         verify(historial, never()).registrarMoviment(any());
     }
+
+    // ---------------------------------------------------------------------
+    // Path coverage d'isNivellCompletat
+    //   Q1 sense nivell                                   -> IllegalStateException
+    //   Q2 0 caixes                                       -> false
+    //   Q3 una caixa fora de desti                        -> false
+    //   Q4 caixa i desti de color diferent (cap es CAP)   -> false
+    //   Q5 totes a desti i colors compatibles             -> true
+    // ---------------------------------------------------------------------
+
+    /** Identificador del proxim nivell creat amb nivellAmbCaixaSobreDesti. */
+    private int seguentNivell = 1;
+
+    /**
+     * Inicia un nivell nou d'1x3 amb una caixa del color indicat situada
+     * directament sobre un desti del color indicat.
+     */
+    private void nivellAmbCaixaSobreDesti(ColorSokoban colorCaixa, ColorSokoban colorDesti) {
+        Tauler tauler = new Tauler(1, 3);
+        Posicio posDesti = new Posicio(0, 2);
+        tauler.setCasella(posDesti, new Casella(TipusCasella.DESTI, colorDesti));
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(posDesti, new Caixa(colorCaixa));
+        loader.afegirNivellComplet(seguentNivell, tauler, new Posicio(0, 0), caixes);
+        joc.iniciarNivell(seguentNivell);
+        seguentNivell++;
+    }
+
+    /**
+     * Cas de prova: consultar si el nivell esta completat sense nivell iniciat.
+     * Tecnica: Caixa Blanca - path coverage, cami Q1 + Disseny per Contracte.
+     * Resultat esperat: IllegalStateException.
+     */
+    @Test
+    void testIsNivellCompletatSenseNivellCamiQ1() {
+        assertThrows(IllegalStateException.class, () -> joc.isNivellCompletat());
+    }
+
+    /**
+     * Cas de prova: nivell sense cap caixa (encara que hi hagi destins).
+     * Tecnica: Caixa Blanca - path coverage, cami Q2 + Caixa Negra - valor limit (0 caixes).
+     * Resultat esperat: false (un nivell sense caixes no es pot completar).
+     */
+    @Test
+    void testIsNivellCompletatSenseCaixesCamiQ2() {
+        Tauler tauler = new Tauler(1, 3);
+        tauler.setCasella(new Posicio(0, 2), new Casella(TipusCasella.DESTI));
+        carregar(tauler, new Posicio(0, 0), new HashMap<>());
+
+        assertFalse(joc.isNivellCompletat());
+    }
+
+    /**
+     * Cas de prova: l'unica caixa del nivell es sobre TERRA, no sobre un desti.
+     * Tecnica: Caixa Blanca - path coverage, cami Q3.
+     * Resultat esperat: false.
+     */
+    @Test
+    void testIsNivellCompletatCaixaForaDeDestiCamiQ3() {
+        Tauler tauler = new Tauler(1, 3);
+        tauler.setCasella(new Posicio(0, 2), new Casella(TipusCasella.DESTI));
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(new Posicio(0, 1), new Caixa(ColorSokoban.CAP));
+        carregar(tauler, new Posicio(0, 0), caixes);
+
+        assertFalse(joc.isNivellCompletat());
+    }
+
+    /**
+     * Cas de prova: caixa VERMELL sobre un desti BLAU.
+     * Tecnica: Caixa Blanca - path coverage, cami Q4.
+     * Resultat esperat: false.
+     */
+    @Test
+    void testIsNivellCompletatColorsDiferentsCamiQ4() {
+        nivellAmbCaixaSobreDesti(ColorSokoban.VERMELL, ColorSokoban.BLAU);
+
+        assertFalse(joc.isNivellCompletat());
+    }
+
+    /**
+     * Cas de prova: dues caixes sobre destins compatibles (VERD sobre VERD i
+     * CAP sobre un desti CAP).
+     * Tecnica: Caixa Blanca - path coverage, cami Q5.
+     * Resultat esperat: true.
+     */
+    @Test
+    void testIsNivellCompletatTotesBenColocadesCamiQ5() {
+        Tauler tauler = new Tauler(1, 4);
+        Posicio desti1 = new Posicio(0, 2);
+        Posicio desti2 = new Posicio(0, 3);
+        tauler.setCasella(desti1, new Casella(TipusCasella.DESTI, ColorSokoban.VERD));
+        tauler.setCasella(desti2, new Casella(TipusCasella.DESTI, ColorSokoban.CAP));
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(desti1, new Caixa(ColorSokoban.VERD));
+        caixes.put(desti2, new Caixa(ColorSokoban.CAP));
+        carregar(tauler, new Posicio(0, 0), caixes);
+
+        assertTrue(joc.isNivellCompletat());
+    }
 }
