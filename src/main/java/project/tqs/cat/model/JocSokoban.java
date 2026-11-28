@@ -15,6 +15,7 @@ public class JocSokoban {
     private AudioPlayer audio;
     private ScoreRepository repo;
     private HistorialMoviments historial;
+    private Posicio posicioJugador;
 
     private Tauler tauler;
     private int nivellActual;
@@ -56,6 +57,7 @@ public class JocSokoban {
         tauler = nouTauler;
         nivellActual = idNivell;
         partidaFinalitzada = false;
+        posicioJugador = loader.getPosicioJugador(idNivell);
         audio.reproduirEfecte("inici_nivell");
     }
 
@@ -127,5 +129,29 @@ public class JocSokoban {
         if (tauler == null) {
             throw new IllegalStateException("No hi ha cap nivell iniciat");
         }
+    }
+    
+    public Posicio getPosicioJugador() {
+        return posicioJugador;
+    }
+
+    /**
+     * Mou el jugador en la direccio indicada si la casella es transitable.
+     *
+     * @param dir direccio del moviment
+     * @return true si el moviment s'ha pogut realitzar
+     */
+    public boolean moureJugador(Direccio dir) {
+        comprovarNivellIniciat();
+        Posicio desti = posicioJugador.moure(dir);
+        if (!tauler.esPosicioValida(desti.getFila(), desti.getColumna())) {
+            return false;
+        }
+        if (!tauler.getCasella(desti).esTransitable()) {
+            return false;
+        }
+        posicioJugador = desti;
+        historial.registrarMoviment(dir);
+        return true;
     }
 }
