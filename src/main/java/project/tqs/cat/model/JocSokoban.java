@@ -176,8 +176,8 @@ public class JocSokoban {
      */
     public boolean moureJugador(Direccio dir) {
         comprovarNivellIniciat();
-        Posicio desti = posicioJugador.moure(dir);
-        if (!tauler.esPosicioValida(desti.getFila(), desti.getColumna())) {
+        Posicio desti = posicioVeina(posicioJugador, dir);
+        if (desti == null) {
             return false;
         }
         if (!tauler.getCasella(desti).esTransitable()) {
@@ -212,6 +212,33 @@ public class JocSokoban {
         return true;
     }
     
+    /**
+     * Calcula la posicio veina en la direccio indicada sense crear mai una
+     * Posicio amb coordenades negatives (Posicio.moure llançaria excepcio).
+     *
+     * @return la posicio veina, o null si queda fora del tauler
+     */
+    private Posicio posicioVeina(Posicio origen, Direccio dir) {
+        int fila = origen.getFila();
+        int columna = origen.getColumna();
+        if (dir == Direccio.AMUNT) {
+            fila--;
+        }
+        if (dir == Direccio.AVALL) {
+            fila++;
+        }
+        if (dir == Direccio.ESQUERRA) {
+            columna--;
+        }
+        if (dir == Direccio.DRETA) {
+            columna++;
+        }
+        if (!tauler.esPosicioValida(fila, columna)) {
+            return null;
+        }
+        return new Posicio(fila, columna);
+    }
+
     /**
      * Comprova si totes les caixes del nivell estan situades sobre un desti
      * del seu mateix color.
