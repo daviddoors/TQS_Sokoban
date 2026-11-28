@@ -318,4 +318,22 @@ class JocSokobanTest {
         assertTrue(creuarForat);
         assertEquals(posForat, joc.getPosicioJugador());
     }
+    
+    @Test
+    void testDesferMovimentRestauraPosicioJugadorICaixa() {
+        Tauler tauler = new Tauler(3, 5);
+        Posicio iniciJugador = new Posicio(1, 1);
+        Posicio posCaixaInicial = new Posicio(1, 2);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(posCaixaInicial, new Caixa(ColorSokoban.VERMELL));
+        loader.afegirNivellComplet(1, tauler, iniciJugador, caixes);
+
+        joc.iniciarNivell(1);
+        joc.moureJugador(Direccio.DRETA);
+        boolean desfet = joc.desferMoviment();
+
+        assertTrue(desfet);
+        assertEquals(iniciJugador, joc.getPosicioJugador());
+        assertTrue(joc.getCaixes().containsKey(posCaixaInicial));
+    }
 }
