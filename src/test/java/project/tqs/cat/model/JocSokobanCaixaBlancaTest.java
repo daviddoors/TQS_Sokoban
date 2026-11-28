@@ -407,4 +407,29 @@ class JocSokobanCaixaBlancaTest {
         assertEquals(numCaixes, joc.getCaixes().size());
         assertTrue(joc.isNivellCompletat());
     }
+
+    /**
+     * Cas de prova: el bucle recorre 1, 2 i 5 caixes i una d'elles es fora de desti.
+     * Tecnica: Caixa Blanca - loop testing de bucle simple (variant amb la
+     * sortida anticipada del bucle per return false).
+     * Les caixes es guarden en un HashMap, que no garanteix l'ordre de recorregut;
+     * per assegurar que la caixa mal col·locada es tambe l'ultima que es visita,
+     * es prova en totes les posicions rellevants (primera, del mig i ultima).
+     * Resultat esperat: false sigui quina sigui la iteracio en que es troba.
+     */
+    @ParameterizedTest
+    @CsvSource({
+        "1, 0",
+        "2, 0",
+        "2, 1",
+        "5, 0",
+        "5, 2",
+        "5, 4"
+    })
+    void testIsNivellCompletatLoopUnaMalColocada(int numCaixes, int posMalColocada) {
+        nivellAmbNCaixes(numCaixes, posMalColocada);
+
+        assertEquals(numCaixes, joc.getCaixes().size());
+        assertFalse(joc.isNivellCompletat());
+    }
 }
