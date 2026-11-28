@@ -6,7 +6,10 @@ import java.util.Map;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
+import project.tqs.cat.controller.SokobanController;
 import project.tqs.cat.model.Caixa;
 import project.tqs.cat.model.Posicio;
 import project.tqs.cat.model.Tauler;
@@ -25,6 +28,7 @@ public class VistaSwingSokoban extends JFrame implements VistaSokoban {
     private Map<Posicio, Caixa> caixesActuals;
     private String ultimMissatge;
     private JLabel etiquetaEstat;
+    private SokobanController controlador;
 
     /**
      * Crea la finestra Swing del joc Sokoban.
@@ -40,6 +44,37 @@ public class VistaSwingSokoban extends JFrame implements VistaSokoban {
         setSize(AMPLADA_FINESTRA, ALCADA_FINESTRA);
         add(etiquetaEstat);
         setVisible(visible);
+        
+     // NOU: capturem les tecles premudes a la finestra
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                gestionarTecla(e.getKeyCode());
+            }
+        });
+        setFocusable(true);
+        setVisible(visible);
+    }
+    
+    public void setControlador(SokobanController nouControlador) {
+        controlador = nouControlador;
+    }
+
+    public void gestionarTecla(int codiTecla) {
+        if (controlador == null) {
+            return;
+        }
+        if (codiTecla == KeyEvent.VK_UP || codiTecla == KeyEvent.VK_W) {
+            controlador.processarOrdre("AMUNT");
+        } else if (codiTecla == KeyEvent.VK_DOWN || codiTecla == KeyEvent.VK_S) {
+            controlador.processarOrdre("AVALL");
+        } else if (codiTecla == KeyEvent.VK_LEFT || codiTecla == KeyEvent.VK_A) {
+            controlador.processarOrdre("ESQUERRA");
+        } else if (codiTecla == KeyEvent.VK_RIGHT || codiTecla == KeyEvent.VK_D) {
+            controlador.processarOrdre("DRETA");
+        } else if (codiTecla == KeyEvent.VK_Z) {
+            controlador.processarOrdre("DESFER");
+        }
     }
 
     @Override
