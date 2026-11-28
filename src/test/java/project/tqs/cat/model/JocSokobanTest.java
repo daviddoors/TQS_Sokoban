@@ -240,13 +240,13 @@ class JocSokobanTest {
         Tauler tauler = new Tauler(4, 4);
         Posicio inici = new Posicio(1, 1);
         Map<Posicio, Caixa> caixes = new HashMap<>();
-        loaderMock.afegirNivellComplet(1, tauler, inici, caixes);
+        loader.afegirNivellComplet(1, tauler, inici, caixes);
 
         joc.iniciarNivell(1);
         boolean mogut = joc.moureJugador(Direccio.DRETA);
 
         assertTrue(mogut);
         assertEquals(new Posicio(1, 2), joc.getPosicioJugador());
-        verify(historialMock).registrarMoviment(Direccio.DRETA);
+        verify(historial).registrarMoviment(Direccio.DRETA);
     }
 }
