@@ -92,4 +92,49 @@ class JocSokobanCaixaBlancaTest {
 
         verify(historial, never()).registrarMoviment(any());
     }
+
+    // ---------------------------------------------------------------------
+    // Path coverage de moureJugador
+    //   P1 sense nivell iniciat                  -> IllegalStateException
+    //   P2 desti fora del tauler                 -> false
+    //   P3 desti no transitable (PARET/FORAT)    -> false
+    //   P4 desti lliure sense caixa              -> es mou     (JocSokobanTest)
+    //   P5 caixa i darrere fora del tauler       -> false
+    //   P6 caixa i darrere un FORAT_BUIT         -> omple forat (JocSokobanTest)
+    //   P7 caixa i darrere una PARET             -> false
+    //   P8 caixa i darrere una altra caixa       -> false
+    //   P9 caixa i darrere lliure                -> l'empeny  (JocSokobanTest)
+    // ---------------------------------------------------------------------
+
+    /**
+     * Cas de prova: moure el jugador sense haver iniciat cap nivell.
+     * Tecnica: Caixa Blanca - path coverage, cami P1 + Disseny per Contracte.
+     * Resultat esperat: IllegalStateException i l'historial no es toca.
+     */
+    @Test
+    void testMoureJugadorSenseNivellCamiP1() {
+        assertThrows(IllegalStateException.class, () -> joc.moureJugador(Direccio.DRETA));
+
+        verify(historial, never()).registrarMoviment(any());
+    }
+
+    /**
+     * Cas de prova: el jugador es a la cantonada inferior dreta i intenta
+     * sortir per baix i per la dreta (vora on la coordenada no es negativa).
+     * Tecnica: Caixa Blanca - path coverage, cami P2 + Caixa Negra - valor limit.
+     * La vora superior/esquerra del mateix cami es prova a
+     * testMoureJugadorDesDeLaVoraNoSurtDelTauler.
+     * Resultat esperat: retorna false i el jugador no es mou.
+     */
+    @Test
+    void testMoureJugadorForaDelTaulerCamiP2() {
+        Posicio cantonada = new Posicio(2, 2);
+        carregar(new Tauler(3, 3), cantonada, new HashMap<>());
+
+        assertFalse(joc.moureJugador(Direccio.AVALL));
+        assertFalse(joc.moureJugador(Direccio.DRETA));
+
+        assertEquals(cantonada, joc.getPosicioJugador());
+        verify(historial, never()).registrarMoviment(any());
+    }
 }
