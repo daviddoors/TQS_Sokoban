@@ -8,10 +8,13 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+import project.tqs.cat.controller.SokobanController;
 import project.tqs.cat.model.Caixa;
 import project.tqs.cat.model.ColorSokoban;
 import project.tqs.cat.model.Posicio;
 import project.tqs.cat.model.Tauler;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 /**
  * Proves unitaries per a la vista grafica Swing (VistaSwingSokoban).
@@ -41,5 +44,16 @@ class VistaSwingSokobanTest {
         vista.mostrarVictoria(12);
 
         assertEquals("Nivell completat en 12 passos!", vista.getUltimMissatge());
+    }
+    
+    @Test
+    void testTeclaDretaEnviaOrdreDretaAlControlador() {
+        VistaSwingSokoban vista = new VistaSwingSokoban(false);
+        SokobanController controllerMock = mock(SokobanController.class);
+        vista.setControlador(controllerMock);
+
+        vista.gestionarTecla(KeyEvent.VK_RIGHT);
+
+        verify(controllerMock).processarOrdre("DRETA");
     }
 }
