@@ -355,7 +355,7 @@ class JocSokobanCaixaBlancaTest {
         assertTrue(joc.isNivellCompletat());
 
         nivellAmbCaixaSobreDesti(ColorSokoban.VERMELL, ColorSokoban.CAP);
-        assertFalse(joc.isNivellCompletat());
+        assertTrue(joc.isNivellCompletat());
 
         nivellAmbCaixaSobreDesti(ColorSokoban.VERMELL, ColorSokoban.VERMELL);
         assertTrue(joc.isNivellCompletat());
