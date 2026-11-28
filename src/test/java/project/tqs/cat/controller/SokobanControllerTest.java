@@ -209,4 +209,17 @@ class SokobanControllerTest {
 
         assertEquals(2, model.getNivellActual());
     }
+    
+    @Test
+    void testProcessarOrdreReiniciarTornaACarregarElNivellActual() {
+        Tauler tauler = new Tauler(4, 4);
+        loaderMock.afegirNivellComplet(2, tauler, new Posicio(1, 1), new HashMap<>());
+
+        controller.iniciarJoc(2);
+        controller.processarOrdre("DRETA");
+        controller.processarOrdre("REINICIAR");
+
+        assertEquals(new Posicio(1, 1), model.getPosicioJugador());
+        assertEquals(2, model.getNivellActual());
+    }
 }
