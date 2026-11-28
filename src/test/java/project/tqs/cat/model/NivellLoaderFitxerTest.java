@@ -167,7 +167,7 @@ class NivellLoaderFitxerTest {
      *  - 2 iteracions: nivell5.txt "@" / ".$G"              -> 3 (la mes llarga es l'ultima)
      *  - m = 3:       nivell6.txt  5 / 4 / 4 caracters       -> 5 (la mes llarga es la primera)
      *  - n = 5:       nivell1.txt  totes de 7 caracters      -> 7 (empats: l'if nomes es cert la 1a vegada)
-     *  - n = 5:       nivell9.txt  3 / 3 / 6 / 3 / 3          -> 6 (la mes llarga es la del mig)
+     *  - n = 5:       nivell9.txt  3 / 3 / 7 / 3 / 3          -> 7 (la mes llarga es la del mig)
      * Les files mes curtes que la mes llarga es completen amb PARET.
      * El bucle no te un maxim d'iteracions, de manera que no hi ha casos n-1, n, n+1.
      */
@@ -180,7 +180,7 @@ class NivellLoaderFitxerTest {
 
         Tauler t9 = loader.carregarNivell(9);
         assertEquals(5, t9.getFiles());
-        assertEquals(6, t9.getColumnes());
+        assertEquals(7, t9.getColumnes());
         assertEquals(TipusCasella.TERRA, tipus(t9, 2, 5));
         assertEquals(TipusCasella.PARET, tipus(t9, 0, 6));
         assertEquals(TipusCasella.PARET, tipus(t9, 4, 6));
