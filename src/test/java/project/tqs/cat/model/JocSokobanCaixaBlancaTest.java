@@ -184,6 +184,8 @@ class JocSokobanCaixaBlancaTest {
     /**
      * Cas de prova: el jugador empeny una caixa que te una paret darrere.
      * Tecnica: Caixa Blanca - path coverage, cami P7.
+     * Decisio/condicio de !casellaDestiCaixa.esTransitable() || caixes.containsKey(destiCaixa):
+     * aquest cas es (C1 = T, C2 = -) -> decisio T.
      * Resultat esperat: retorna false i ni el jugador ni la caixa es mouen.
      */
     @Test
@@ -206,6 +208,14 @@ class JocSokobanCaixaBlancaTest {
     /**
      * Cas de prova: el jugador empeny una caixa que te una altra caixa darrere.
      * Tecnica: Caixa Blanca - path coverage, cami P8.
+     * Decisio/condicio (n. 2) de
+     *   !casellaDestiCaixa.esTransitable() || caixes.containsKey(destiCaixa)
+     * amb C1 = !esTransitable() i C2 = containsKey(destiCaixa):
+     *   P7 (C1 = T, C2 = -) -> T   testEmpenyerCaixaContraParetCamiP7
+     *   P8 (C1 = F, C2 = T) -> T   aquest test
+     *   P9 (C1 = F, C2 = F) -> F   JocSokobanTest.testMoureJugadorEmpenyCaixaACasellaBuida
+     * Cada condicio pren els valors T i F i la decisio tambe, de manera que
+     * queda coberta la decisio/condicio (amb curtcircuit de ||, a P7 C2 no s'avalua).
      * Resultat esperat: retorna false i cap de les dues caixes es mou.
      */
     @Test
