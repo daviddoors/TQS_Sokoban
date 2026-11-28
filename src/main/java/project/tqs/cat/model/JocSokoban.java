@@ -181,4 +181,22 @@ public class JocSokoban {
         historial.registrarMoviment(dir);
         return true;
     }
+    
+    /**
+     * Comprova si totes les caixes del nivell estan situades sobre un desti.
+     *
+     * @return true si el nivell esta completat
+     */
+    public boolean isNivellCompletat() {
+        comprovarNivellIniciat();
+        if (caixes.isEmpty()) {
+            return false;
+        }
+        for (Posicio pos : caixes.keySet()) {
+            if (tauler.getCasella(pos).getTipus() != TipusCasella.DESTI) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
