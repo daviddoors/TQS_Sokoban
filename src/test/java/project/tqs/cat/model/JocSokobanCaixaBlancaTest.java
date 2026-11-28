@@ -202,4 +202,28 @@ class JocSokobanCaixaBlancaTest {
         assertTrue(joc.getCaixes().containsKey(posCaixa));
         verify(historial, never()).registrarMoviment(any());
     }
+
+    /**
+     * Cas de prova: el jugador empeny una caixa que te una altra caixa darrere.
+     * Tecnica: Caixa Blanca - path coverage, cami P8.
+     * Resultat esperat: retorna false i cap de les dues caixes es mou.
+     */
+    @Test
+    void testEmpenyerCaixaContraCaixaCamiP8() {
+        Posicio caixa1 = new Posicio(1, 2);
+        Posicio caixa2 = new Posicio(1, 4);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(caixa1, new Caixa(ColorSokoban.CAP));
+        caixes.put(caixa2, new Caixa(ColorSokoban.VERMELL));
+        Posicio inici = new Posicio(1, 1);
+        carregar(new Tauler(3, 5), inici, caixes);
+
+        assertFalse(joc.moureJugador(Direccio.DRETA));
+
+        assertEquals(inici, joc.getPosicioJugador());
+        assertEquals(2, joc.getCaixes().size());
+        assertEquals(ColorSokoban.CAP, joc.getCaixes().get(caixa1).getColor());
+        assertEquals(ColorSokoban.VERMELL, joc.getCaixes().get(caixa2).getColor());
+        verify(historial, never()).registrarMoviment(any());
+    }
 }
