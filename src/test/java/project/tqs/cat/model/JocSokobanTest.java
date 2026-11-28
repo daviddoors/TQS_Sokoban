@@ -249,4 +249,22 @@ class JocSokobanTest {
         assertEquals(new Posicio(1, 2), joc.getPosicioJugador());
         verify(historial).registrarMoviment(Direccio.DRETA);
     }
+    
+    @Test
+    void testMoureJugadorEmpenyCaixaACasellaBuida() {
+        Tauler tauler = new Tauler(4, 4);
+        Posicio iniciJugador = new Posicio(1, 1);
+        Posicio posCaixa = new Posicio(1, 2);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(posCaixa, new Caixa(ColorSokoban.CAP));
+        loader.afegirNivellComplet(1, tauler, iniciJugador, caixes);
+
+        joc.iniciarNivell(1);
+        boolean mogut = joc.moureJugador(Direccio.DRETA);
+
+        assertTrue(mogut);
+        assertEquals(new Posicio(1, 2), joc.getPosicioJugador());
+        assertFalse(joc.getCaixes().containsKey(new Posicio(1, 2)));
+        assertTrue(joc.getCaixes().containsKey(new Posicio(1, 3)));
+    }
 }
