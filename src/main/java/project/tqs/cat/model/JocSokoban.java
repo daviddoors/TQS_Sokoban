@@ -1,5 +1,7 @@
 package project.tqs.cat.model;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,6 +26,7 @@ public class JocSokoban {
     private int nivellActual;
     private boolean partidaFinalitzada;
     private Map<Posicio, Caixa> caixes;
+    private Deque<EstatPas> pilaEstats;
 
 
     /**
@@ -39,6 +42,7 @@ public class JocSokoban {
         loader = nivellLoader;
         audio = audioPlayer;
         repo = scoreRepository;
+        pilaEstats = new ArrayDeque<>();
         historial = historialMoviments;
         caixes = new HashMap<>();
     }
@@ -70,9 +74,10 @@ public class JocSokoban {
         } else {
             caixes = new HashMap<>();
         }
+        pilaEstats.clear();
         audio.reproduirEfecte("inici_nivell");
     }
-
+    
     public Tauler getTauler() {
         return tauler;
     }
@@ -93,6 +98,18 @@ public class JocSokoban {
         Direccio ultim = historial.desferUltimMoviment();
         if (ultim == null) {
             return false;
+        }
+        if (!pilaEstats.isEmpty()) {
+            EstatPas pas = pilaEstats.pop();
+            posicioJugador = pas.posJugadorAnterior;
+            if (pas.caixaMoguda != null) {
+                if (pas.foratOmplert) {
+                    tauler.setCasella(pas.posCaixaNova, new Casella(TipusCasella.FORAT_BUIT));
+                } else {
+                    caixes.remove(pas.posCaixaNova);
+                }
+                caixes.put(pas.posCaixaAnterior, pas.caixaMoguda);
+            }
         }
         audio.reproduirEfecte("desfer");
         return true;
@@ -166,23 +183,30 @@ public class JocSokoban {
         if (!tauler.getCasella(desti).esTransitable()) {
             return false;
         }
+        
+        Caixa caixaMoguda = null;
+        Posicio destiCaixa = null;
+        boolean foratOmplert = false;
+        
         if (caixes.containsKey(desti)) {
-            Posicio destiCaixa = desti.moure(dir);
+            destiCaixa = desti.moure(dir);
             if (!tauler.esPosicioValida(destiCaixa.getFila(), destiCaixa.getColumna())) {
                 return false;
             }
             Casella casellaDestiCaixa = tauler.getCasella(destiCaixa);
             if (casellaDestiCaixa.getTipus() == TipusCasella.FORAT_BUIT) {
-                caixes.remove(desti);
+            	caixaMoguda = caixes.remove(desti);
                 tauler.setCasella(destiCaixa, new Casella(TipusCasella.FORAT_OMPLERT));
+                foratOmplert = true;
             } else {
                 if (!casellaDestiCaixa.esTransitable() || caixes.containsKey(destiCaixa)) {
                     return false;
                 }
-                Caixa caixa = caixes.remove(desti);
-                caixes.put(destiCaixa, caixa);
+                caixaMoguda = caixes.remove(desti);
+                caixes.put(destiCaixa, caixaMoguda);
             }
         }
+        pilaEstats.push(new EstatPas(posicioJugador, desti, caixaMoguda, destiCaixa, foratOmplert));
         posicioJugador = desti;
         historial.registrarMoviment(dir);
         return true;
@@ -213,6 +237,22 @@ public class JocSokoban {
             }
         }
         return true;
+    }
+    
+    private static class EstatPas {
+        private Posicio posJugadorAnterior;
+        private Posicio posCaixaAnterior;
+        private Caixa caixaMoguda;
+        private Posicio posCaixaNova;
+        private boolean foratOmplert;
+
+        EstatPas(Posicio jugAnt, Posicio caixaAnt, Caixa caixa, Posicio caixaNova, boolean forat) {
+            posJugadorAnterior = jugAnt;
+            posCaixaAnterior = caixaAnt;
+            caixaMoguda = caixa;
+            posCaixaNova = caixaNova;
+            foratOmplert = forat;
+        }
     }
     
     
