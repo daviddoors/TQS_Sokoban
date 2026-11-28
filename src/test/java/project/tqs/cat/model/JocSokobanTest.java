@@ -283,4 +283,19 @@ class JocSokobanTest {
         joc.moureJugador(Direccio.DRETA);
         assertTrue(joc.isNivellCompletat());
     }
+    
+    @Test
+    void testIsNivellCompletatRequereixMateixColorCaixaIDesti() {
+        Tauler tauler = new Tauler(3, 5);
+        tauler.setCasella(new Posicio(1, 3), new Casella(TipusCasella.DESTI, ColorSokoban.BLAU));
+        Posicio iniciJugador = new Posicio(1, 1);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(new Posicio(1, 2), new Caixa(ColorSokoban.VERMELL));
+        loader.afegirNivellComplet(1, tauler, iniciJugador, caixes);
+
+        joc.iniciarNivell(1);
+        joc.moureJugador(Direccio.DRETA);
+
+        assertFalse(joc.isNivellCompletat());
+    }
 }
