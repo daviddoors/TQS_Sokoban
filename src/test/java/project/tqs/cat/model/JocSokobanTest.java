@@ -328,6 +328,7 @@ class JocSokobanTest {
         caixes.put(posCaixaInicial, new Caixa(ColorSokoban.VERMELL));
         loader.afegirNivellComplet(1, tauler, iniciJugador, caixes);
 
+        when(historial.desferUltimMoviment()).thenReturn(Direccio.DRETA);
         joc.iniciarNivell(1);
         joc.moureJugador(Direccio.DRETA);
         boolean desfet = joc.desferMoviment();
