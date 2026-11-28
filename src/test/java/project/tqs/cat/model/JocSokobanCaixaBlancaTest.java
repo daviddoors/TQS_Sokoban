@@ -148,7 +148,7 @@ class JocSokobanCaixaBlancaTest {
     void testMoureJugadorCasellaNoTransitableCamiP3() {
         Tauler tauler = new Tauler(3, 3);
         tauler.setCasella(new Posicio(1, 2), new Casella(TipusCasella.PARET));
-        tauler.setCasella(new Posicio(0, 1), new Casella(TipusCasella.FORAT_BUIT));
+        tauler.setCasella(new Posicio(1, 0), new Casella(TipusCasella.FORAT_BUIT));
         Posicio inici = new Posicio(1, 1);
         carregar(tauler, inici, new HashMap<>());
 
