@@ -26,4 +26,4 @@ jobs:
       run: mvn checkstyle:check
 
     - name: Executar suite de tests unitaris
-      run: mvn test
+	  run: xvfb-run -a mvn test
