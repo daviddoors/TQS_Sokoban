@@ -2,6 +2,7 @@ package project.tqs.cat.controller;
 
 import project.tqs.cat.model.JocSokoban;
 import project.tqs.cat.view.VistaSokoban;
+import project.tqs.cat.model.Direccio;
 
 /**
  * Controlador principal del joc Sokoban.
@@ -35,7 +36,7 @@ public class SokobanController {
      */
     public void iniciarJoc(int idNivell) {
         model.iniciarNivell(idNivell);
-        vista.dibuixarTauler(model.getTauler(), null, null);
+        vista.dibuixarTauler(model.getTauler(), model.getPosicioJugador(), model.getCaixes());
     }
     
     /**
@@ -47,10 +48,13 @@ public class SokobanController {
     	if (ordre == null || ordre.isBlank()) {
             throw new IllegalArgumentException("L'ordre no pot ser nul·la o buida");
         }
-        if ("DESFER".equals(ordre)) {
+    	if (esOrdreDireccio(ordre)) {
+            processarMoviment(Direccio.valueOf(ordre));
+    	}
+    	else if ("DESFER".equals(ordre)) {
             boolean desfet = model.desferMoviment();
             if (desfet) {
-                vista.dibuixarTauler(model.getTauler(), null, null);
+            	vista.dibuixarTauler(model.getTauler(), model.getPosicioJugador(), model.getCaixes());
             } else {
                 vista.mostrarMissatge("No hi ha cap moviment per desfer");
             }
@@ -67,6 +71,26 @@ public class SokobanController {
         
         else {
             vista.mostrarMissatge("Ordre no reconeguda: " + ordre);
+        }
+    }
+    
+    private boolean esOrdreDireccio(String ordre) {
+        return "AMUNT".equals(ordre)
+                || "AVALL".equals(ordre)
+                || "ESQUERRA".equals(ordre)
+                || "DRETA".equals(ordre);
+    }
+
+    private void processarMoviment(Direccio direccio) {
+        boolean mogut = model.moureJugador(direccio);
+        if (mogut) {
+            vista.dibuixarTauler(model.getTauler(), model.getPosicioJugador(), model.getCaixes());
+            if (model.isNivellCompletat()) {
+                boolean desat = model.finalitzarPartida("Jugador1");
+                if (desat) {
+                    vista.mostrarVictoria(model.getMoviments());
+                }
+            }
         }
     }
 }
