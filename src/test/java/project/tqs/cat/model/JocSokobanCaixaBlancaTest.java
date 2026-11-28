@@ -180,4 +180,26 @@ class JocSokobanCaixaBlancaTest {
         assertTrue(joc.getCaixes().containsKey(posCaixa));
         verify(historial, never()).registrarMoviment(any());
     }
+
+    /**
+     * Cas de prova: el jugador empeny una caixa que te una paret darrere.
+     * Tecnica: Caixa Blanca - path coverage, cami P7.
+     * Resultat esperat: retorna false i ni el jugador ni la caixa es mouen.
+     */
+    @Test
+    void testEmpenyerCaixaContraParetCamiP7() {
+        Tauler tauler = new Tauler(3, 5);
+        tauler.setCasella(new Posicio(1, 3), new Casella(TipusCasella.PARET));
+        Posicio posCaixa = new Posicio(1, 2);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(posCaixa, new Caixa(ColorSokoban.CAP));
+        Posicio inici = new Posicio(1, 1);
+        carregar(tauler, inici, caixes);
+
+        assertFalse(joc.moureJugador(Direccio.DRETA));
+
+        assertEquals(inici, joc.getPosicioJugador());
+        assertTrue(joc.getCaixes().containsKey(posCaixa));
+        verify(historial, never()).registrarMoviment(any());
+    }
 }
