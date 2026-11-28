@@ -298,4 +298,24 @@ class JocSokobanTest {
 
         assertFalse(joc.isNivellCompletat());
     }
+    
+    @Test
+    void testEmpenyerCaixaAForatTapaElForatIPermetPassar() {
+        Tauler tauler = new Tauler(3, 5);
+        Posicio posForat = new Posicio(1, 3);
+        tauler.setCasella(posForat, new Casella(TipusCasella.FORAT_BUIT));
+        Posicio iniciJugador = new Posicio(1, 1);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(new Posicio(1, 2), new Caixa(ColorSokoban.CAP));
+        loader.afegirNivellComplet(1, tauler, iniciJugador, caixes);
+
+        joc.iniciarNivell(1);
+        boolean empenta = joc.moureJugador(Direccio.DRETA);
+        boolean creuarForat = joc.moureJugador(Direccio.DRETA);
+
+        assertTrue(empenta);
+        assertTrue(joc.getCaixes().isEmpty());
+        assertTrue(creuarForat);
+        assertEquals(posForat, joc.getPosicioJugador());
+    }
 }
