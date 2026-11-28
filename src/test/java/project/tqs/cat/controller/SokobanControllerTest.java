@@ -24,6 +24,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 import project.tqs.cat.model.Direccio;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import project.tqs.cat.model.Caixa;
+import project.tqs.cat.model.Posicio;
+
 /**
  * Suite de proves unitaries per a SokobanController.
  * Aplica Mockito sobre VistaSokoban (Mock 5) per verificar les interaccions amb la vista.
