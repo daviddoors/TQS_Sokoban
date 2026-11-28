@@ -66,6 +66,10 @@ public class VistaSwingSokoban extends JFrame implements VistaSokoban {
         botoDesfer.setFocusable(false);
         botoDesfer.addActionListener(e -> gestionarTecla(KeyEvent.VK_Z));
         panellBotons.add(botoDesfer);
+        JButton botoReiniciar = new JButton("Reiniciar (R)");
+        botoReiniciar.setFocusable(false);
+        botoReiniciar.addActionListener(e -> gestionarTecla(KeyEvent.VK_R));
+        panellBotons.add(botoReiniciar);
         add(panellBotons, BorderLayout.SOUTH);
         
         addKeyListener(new KeyAdapter() {
@@ -97,6 +101,9 @@ public class VistaSwingSokoban extends JFrame implements VistaSokoban {
             controlador.processarOrdre("DRETA");
         } else if (codiTecla == KeyEvent.VK_Z) {
             controlador.processarOrdre("DESFER");
+        }
+        else if (codiTecla == KeyEvent.VK_R) {
+            controlador.processarOrdre("REINICIAR");
         }
     }
 
@@ -176,7 +183,14 @@ public class VistaSwingSokoban extends JFrame implements VistaSokoban {
             } else if (casella.getTipus() == TipusCasella.FORAT_BUIT) {
                 g.setColor(Color.BLACK);
                 g.fillRect(x, y, MIDA_CASELLA, MIDA_CASELLA);
-            } else {
+            } 
+            
+            else if (casella.getTipus() == TipusCasella.FORAT_OMPLERT) {
+                g.setColor(new Color(165, 130, 95));
+                g.fillRect(x, y, MIDA_CASELLA, MIDA_CASELLA);
+            }
+            
+            else {
                 g.setColor(new Color(235, 235, 235));
                 g.fillRect(x, y, MIDA_CASELLA, MIDA_CASELLA);
             }

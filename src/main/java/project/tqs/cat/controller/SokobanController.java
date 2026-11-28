@@ -37,6 +37,7 @@ public class SokobanController {
     public void iniciarJoc(int idNivell) {
         model.iniciarNivell(idNivell);
         vista.dibuixarTauler(model.getTauler(), model.getPosicioJugador(), model.getCaixes());
+        vista.mostrarMissatge("Nivell " + idNivell + " - Fletxes: moure | Z: desfer | R: reiniciar");
     }
     
     /**
@@ -58,6 +59,10 @@ public class SokobanController {
             } else {
                 vista.mostrarMissatge("No hi ha cap moviment per desfer");
             }
+        }
+    	
+    	else if ("REINICIAR".equals(ordre)) {
+            iniciarJoc(model.getNivellActual());
         }
         
         else if ("FINALITZAR".equals(ordre)) {
@@ -100,7 +105,7 @@ public class SokobanController {
         try {
             iniciarJoc(seguentNivell);
         } catch (IllegalStateException e) {
-            vista.mostrarMissatge("Enhorabona! Has completat tots els nivells!");
+        	vista.mostrarMissatge("Enhorabona! Has completat tots els 8 nivells!");
         }
     }
 }
