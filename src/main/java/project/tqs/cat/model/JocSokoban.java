@@ -1,5 +1,8 @@
 package project.tqs.cat.model;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Classe principal del Model: controla l'estat d'una partida de Sokoban.
  * Rep les dependencies externes (carrega de nivells, audio, puntuacions i
@@ -20,6 +23,8 @@ public class JocSokoban {
     private Tauler tauler;
     private int nivellActual;
     private boolean partidaFinalitzada;
+    private Map<Posicio, Caixa> caixes;
+
 
     /**
      * Crea un joc amb les seves dependencies.
@@ -35,6 +40,7 @@ public class JocSokoban {
         audio = audioPlayer;
         repo = scoreRepository;
         historial = historialMoviments;
+        caixes = new HashMap<>();
     }
 
     /**
@@ -58,6 +64,12 @@ public class JocSokoban {
         nivellActual = idNivell;
         partidaFinalitzada = false;
         posicioJugador = loader.getPosicioJugador(idNivell);
+        Map<Posicio, Caixa> caixesCarregades = loader.getCaixes(idNivell);
+        if (caixesCarregades != null) {
+            caixes = new HashMap<>(caixesCarregades);
+        } else {
+            caixes = new HashMap<>();
+        }
         audio.reproduirEfecte("inici_nivell");
     }
 
@@ -134,6 +146,10 @@ public class JocSokoban {
     public Posicio getPosicioJugador() {
         return posicioJugador;
     }
+    
+    public Map<Posicio, Caixa> getCaixes() {
+        return caixes;
+    }
 
     /**
      * Mou el jugador en la direccio indicada si la casella es transitable.
@@ -149,6 +165,17 @@ public class JocSokoban {
         }
         if (!tauler.getCasella(desti).esTransitable()) {
             return false;
+        }
+        if (caixes.containsKey(desti)) {
+            Posicio destiCaixa = desti.moure(dir);
+            if (!tauler.esPosicioValida(destiCaixa.getFila(), destiCaixa.getColumna())) {
+                return false;
+            }
+            if (!tauler.getCasella(destiCaixa).esTransitable() || caixes.containsKey(destiCaixa)) {
+                return false;
+            }
+            Caixa caixa = caixes.remove(desti);
+            caixes.put(destiCaixa, caixa);
         }
         posicioJugador = desti;
         historial.registrarMoviment(dir);
