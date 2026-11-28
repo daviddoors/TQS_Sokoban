@@ -189,7 +189,7 @@ public class JocSokoban {
         boolean foratOmplert = false;
         
         if (caixes.containsKey(desti)) {
-            destiCaixa = posicioVeina(posicioJugador, dir);
+            destiCaixa = posicioVeina(desti, dir);
             if (destiCaixa == null) {
                 return false;
             }
