@@ -8,6 +8,9 @@ import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import project.tqs.cat.model.mocks.AudioPlayerMock;
 import project.tqs.cat.model.mocks.NivellLoaderMock;
@@ -362,5 +365,46 @@ class JocSokobanCaixaBlancaTest {
 
         nivellAmbCaixaSobreDesti(ColorSokoban.VERMELL, ColorSokoban.BLAU);
         assertFalse(joc.isNivellCompletat());
+    }
+
+    // ---------------------------------------------------------------------
+    // Loop testing (bucle simple) d'isNivellCompletat: for sobre caixes.entrySet()
+    // ---------------------------------------------------------------------
+
+    /**
+     * Inicia un nivell d'1 fila amb n caixes CAP, cadascuna sobre el seu desti.
+     * Si posMalColocada >= 0, la caixa d'aquesta columna es deixa sobre TERRA.
+     */
+    private void nivellAmbNCaixes(int n, int posMalColocada) {
+        Tauler tauler = new Tauler(1, n + 1);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        for (int c = 1; c <= n; c++) {
+            Posicio pos = new Posicio(0, c);
+            if (c - 1 != posMalColocada) {
+                tauler.setCasella(pos, new Casella(TipusCasella.DESTI));
+            }
+            caixes.put(pos, new Caixa(ColorSokoban.CAP));
+        }
+        carregar(tauler, new Posicio(0, 0), caixes);
+    }
+
+    /**
+     * Cas de prova: el bucle recorre 1, 2 i n (5) caixes, totes ben col·locades.
+     * Tecnica: Caixa Blanca - loop testing de bucle simple
+     * (1 iteracio, 2 iteracions i un valor tipic m = 5).
+     * El cas de 0 iteracions no es pot donar: si no hi ha caixes,
+     * l'if (caixes.isEmpty()) retorna false abans d'entrar al bucle
+     * (es el cami Q2, provat a testIsNivellCompletatSenseCaixesCamiQ2).
+     * El bucle no te un maxim d'iteracions definit, de manera que no hi ha
+     * casos n-1, n i n+1.
+     * Resultat esperat: true (el bucle fa totes les iteracions i surt pel final).
+     */
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2, 5})
+    void testIsNivellCompletatLoopTotesBenColocades(int numCaixes) {
+        nivellAmbNCaixes(numCaixes, -1);
+
+        assertEquals(numCaixes, joc.getCaixes().size());
+        assertTrue(joc.isNivellCompletat());
     }
 }
