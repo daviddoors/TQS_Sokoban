@@ -158,4 +158,26 @@ class JocSokobanCaixaBlancaTest {
         assertEquals(inici, joc.getPosicioJugador());
         verify(historial, never()).registrarMoviment(any());
     }
+
+    /**
+     * Cas de prova: el jugador empeny una caixa que te la vora dreta del
+     * tauler just darrere.
+     * Tecnica: Caixa Blanca - path coverage, cami P5 (la vora superior i
+     * esquerra es prova a testEmpenyerCaixaDesDeLaVoraNoSurtDelTauler).
+     * Resultat esperat: retorna false i ni el jugador ni la caixa es mouen.
+     */
+    @Test
+    void testEmpenyerCaixaForaDelTaulerCamiP5() {
+        Posicio posCaixa = new Posicio(1, 2);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(posCaixa, new Caixa(ColorSokoban.CAP));
+        Posicio inici = new Posicio(1, 1);
+        carregar(new Tauler(3, 3), inici, caixes);
+
+        assertFalse(joc.moureJugador(Direccio.DRETA));
+
+        assertEquals(inici, joc.getPosicioJugador());
+        assertTrue(joc.getCaixes().containsKey(posCaixa));
+        verify(historial, never()).registrarMoviment(any());
+    }
 }
