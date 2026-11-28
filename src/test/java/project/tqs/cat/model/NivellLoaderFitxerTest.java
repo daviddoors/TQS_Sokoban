@@ -187,6 +187,19 @@ class NivellLoaderFitxerTest {
         assertEquals(new Posicio(1, 1), loader.getPosicioJugador(9));
     }
 
+    /**
+     * Cas de prova: el bucle fa 1 iteracio pero la linia es buida (nivell10.txt
+     * conte nomes un salt de linia), de manera que l'if del bucle mai es cert i
+     * columnes es queda a 0.
+     * Tecnica: Caixa Blanca - loop testing de bucle simple (1 iteracio sense
+     * entrar a l'if) + Disseny per Contracte.
+     * Resultat esperat: IllegalStateException ("no te columnes").
+     */
+    @Test
+    void testLoopSimpleLiniaBuidaSenseColumnes() {
+        assertThrows(IllegalStateException.class, () -> loader.carregarNivell(10));
+    }
+
     @Test
     void testCarregarTotsElsVuitNivellsValids() {
         NivellLoaderFitxer loader = new NivellLoaderFitxer("src/main/resources/nivells");
