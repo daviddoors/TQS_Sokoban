@@ -1,5 +1,7 @@
 package project.tqs.cat.model;
 
+import java.util.Map;
+
 /**
  * Carrega els nivells del joc (per exemple, des d'un fitxer de text).
  * Es una interficie perque JocSokoban es pugui provar amb un mock
