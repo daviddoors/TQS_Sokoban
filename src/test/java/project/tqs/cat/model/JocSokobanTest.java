@@ -267,4 +267,20 @@ class JocSokobanTest {
         assertFalse(joc.getCaixes().containsKey(new Posicio(1, 2)));
         assertTrue(joc.getCaixes().containsKey(new Posicio(1, 3)));
     }
+    
+    @Test
+    void testIsNivellCompletatQuanTotesLesCaixesSonADesti() {
+        Tauler tauler = new Tauler(3, 5);
+        tauler.setCasella(new Posicio(1, 3), new Casella(TipusCasella.DESTI));
+        Posicio iniciJugador = new Posicio(1, 1);
+        Map<Posicio, Caixa> caixes = new HashMap<>();
+        caixes.put(new Posicio(1, 2), new Caixa(ColorSokoban.CAP));
+        loader.afegirNivellComplet(1, tauler, iniciJugador, caixes);
+
+        joc.iniciarNivell(1);
+        assertFalse(joc.isNivellCompletat());
+
+        joc.moureJugador(Direccio.DRETA);
+        assertTrue(joc.isNivellCompletat());
+    }
 }
