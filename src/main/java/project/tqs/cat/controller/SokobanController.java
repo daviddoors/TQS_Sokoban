@@ -90,7 +90,17 @@ public class SokobanController {
                 if (desat) {
                     vista.mostrarVictoria(model.getMoviments());
                 }
+                avancarSeguentNivell();
             }
+        }
+    }
+    
+    private void avancarSeguentNivell() {
+        int seguentNivell = model.getNivellActual() + 1;
+        try {
+            iniciarJoc(seguentNivell);
+        } catch (IllegalStateException e) {
+            vista.mostrarMissatge("Enhorabona! Has completat tots els nivells!");
         }
     }
 }
