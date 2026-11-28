@@ -336,4 +336,31 @@ class JocSokobanCaixaBlancaTest {
 
         assertTrue(joc.isNivellCompletat());
     }
+
+    /**
+     * Cas de prova: compatibilitat de colors entre caixa i desti.
+     * Tecnica: Caixa Blanca - decisio/condicio (n. 3) de
+     *   colorCaixa != CAP && colorDesti != CAP && colorCaixa != colorDesti
+     * amb C1 = (colorCaixa != CAP), C2 = (colorDesti != CAP),
+     * C3 = (colorCaixa != colorDesti):
+     *   caixa CAP     sobre desti BLAU     -> C1 = F            -> decisio F -> completat
+     *   caixa VERMELL sobre desti CAP      -> C1 = T, C2 = F    -> decisio F -> completat
+     *   caixa VERMELL sobre desti VERMELL  -> C1 = T, C2 = T, C3 = F -> decisio F -> completat
+     *   caixa VERMELL sobre desti BLAU     -> C1 = T, C2 = T, C3 = T -> decisio T -> no completat
+     * Cada condicio es fa falsa per separat i hi ha un cas amb les tres certes.
+     */
+    @Test
+    void testIsNivellCompletatDecisioCondicioColors() {
+        nivellAmbCaixaSobreDesti(ColorSokoban.CAP, ColorSokoban.BLAU);
+        assertTrue(joc.isNivellCompletat());
+
+        nivellAmbCaixaSobreDesti(ColorSokoban.VERMELL, ColorSokoban.CAP);
+        assertFalse(joc.isNivellCompletat());
+
+        nivellAmbCaixaSobreDesti(ColorSokoban.VERMELL, ColorSokoban.VERMELL);
+        assertTrue(joc.isNivellCompletat());
+
+        nivellAmbCaixaSobreDesti(ColorSokoban.VERMELL, ColorSokoban.BLAU);
+        assertFalse(joc.isNivellCompletat());
+    }
 }
