@@ -235,6 +235,12 @@ class JocSokobanTest {
         assertEquals("error_desar", audio.getUltimEfecte());
     }
     
+    /**
+     * Cas de prova: Moure el jugador a una casella lliure.
+     * Tecnica: Caixa Blanca - cami P4 + Mock object (NivellLoaderMock i Mockito
+     * per verificar que es registra el moviment a HistorialMoviments).
+     */
+    
     @Test
     void testMoureJugadorACasellaBuidaActualitzaPosicioIRegistraHistorial() {
         Tauler tauler = new Tauler(4, 4);
@@ -249,6 +255,12 @@ class JocSokobanTest {
         assertEquals(new Posicio(1, 2), joc.getPosicioJugador());
         verify(historial).registrarMoviment(Direccio.DRETA);
     }
+    
+    /**
+     * Cas de prova: Empènyer una caixa cap a una casella buida.
+     * Tecnica: Caixa Blanca - cami P9 + Caixa Negra - Particio Equivalent Valida
+     * (el jugador avanca i la caixa es desplaca una casella en la mateixa direccio).
+     */
     
     @Test
     void testMoureJugadorEmpenyCaixaACasellaBuida() {
@@ -268,6 +280,12 @@ class JocSokobanTest {
         assertTrue(joc.getCaixes().containsKey(new Posicio(1, 3)));
     }
     
+    /**
+     * Cas de prova: Comprovar victoria quan la caixa arriba al desti.
+     * Tecnica: Caixa Negra - Particio Equivalent Valida (caixa sense color CAP
+     * sobre desti sense color CAP).
+     */
+    
     @Test
     void testIsNivellCompletatQuanTotesLesCaixesSonADesti() {
         Tauler tauler = new Tauler(3, 5);
@@ -284,6 +302,12 @@ class JocSokobanTest {
         assertTrue(joc.isNivellCompletat());
     }
     
+    /**
+     * Cas de prova: Caixa de color sobre un desti d'un color diferent.
+     * Tecnica: Caixa Negra - Particio Equivalent No Valida (VERMELL sobre BLAU
+     * no completa el nivell).
+     */
+    
     @Test
     void testIsNivellCompletatRequereixMateixColorCaixaIDesti() {
         Tauler tauler = new Tauler(3, 5);
@@ -298,6 +322,12 @@ class JocSokobanTest {
 
         assertFalse(joc.isNivellCompletat());
     }
+    
+    /**
+     * Cas de prova: Empènyer una caixa dins d'un forat buit crea un pont.
+     * Tecnica: Caixa Blanca - cami P6 + Caixa Negra - Particio Equivalent Valida
+     * (la caixa desapareix, FORAT_BUIT passa a FORAT_OMPLERT i es transitable).
+     */
     
     @Test
     void testEmpenyerCaixaAForatTapaElForatIPermetPassar() {
@@ -318,6 +348,12 @@ class JocSokobanTest {
         assertTrue(creuarForat);
         assertEquals(posForat, joc.getPosicioJugador());
     }
+    
+    /**
+     * Cas de prova: Desfer un moviment que havia empès una caixa.
+     * Tecnica: Mock object amb Mockito (HistorialMoviments) + Caixa Negra -
+     * Particio Equivalent Valida (restaura posicio del jugador i de la caixa).
+     */
     
     @Test
     void testDesferMovimentRestauraPosicioJugadorICaixa() {

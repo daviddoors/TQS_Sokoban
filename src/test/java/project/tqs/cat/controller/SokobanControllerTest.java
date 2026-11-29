@@ -193,6 +193,12 @@ class SokobanControllerTest {
         verify(vistaMock).dibuixarTauler(eq(tauler), eq(new Posicio(1, 2)), any());
     }
     
+    /**
+     * Cas de prova: Completar un nivell fa que el controlador avanci al seguent.
+     * Tecnica: Cobertura de decisions (branca isNivellCompletat == true) i
+     * integracio amb NivellLoaderMock.
+     */
+    
     @Test
     void testCompletarNivellAvancaAlSeguentNivell() {
         Tauler tauler1 = new Tauler(3, 5);
@@ -209,6 +215,12 @@ class SokobanControllerTest {
 
         assertEquals(2, model.getNivellActual());
     }
+    
+    /**
+     * Cas de prova: Processar l'ordre REINICIAR recarrega el nivell actual.
+     * Tecnica: Caixa Negra - Particio Equivalent Valida (ordre "REINICIAR")
+     * i restauracio de l'estat inicial del model.
+     */
     
     @Test
     void testProcessarOrdreReiniciarTornaACarregarElNivellActual() {

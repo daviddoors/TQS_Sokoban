@@ -200,6 +200,11 @@ class NivellLoaderFitxerTest {
         assertThrows(IllegalStateException.class, () -> loader.carregarNivell(10));
     }
 
+    /**
+     * Cas de prova: Carrega de tots els 8 nivells jugables del projecte.
+     * Tecnica: Prova d'integracio i Caixa Negra - Particio Equivalent Valida
+     * (comprova que cada nivell de produccio existeix, te jugador i te caixes).
+     */
     @Test
     void testCarregarTotsElsVuitNivellsValids() {
         NivellLoaderFitxer loader = new NivellLoaderFitxer("src/main/resources/nivells");

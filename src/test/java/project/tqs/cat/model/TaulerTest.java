@@ -46,6 +46,12 @@ public class TaulerTest {
         assertEquals(esperat, tauler.esPosicioValida(fila, columna), cas);
     }
     
+    /**
+     * Cas de prova: Creacio d'un tauler amb dimensions no valides (<= 0).
+     * Tecnica: Disseny per Contracte (precondicio files > 0 && columnes > 0) +
+     * Caixa Negra - valor frontera (0), immediat exterior (-1) i extrem (-100).
+     */
+    
     @Test
     void testCrearTaulerDimensionsNoValidesContracte() {
         // Valors frontera no valids (0)

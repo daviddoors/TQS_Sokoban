@@ -21,6 +21,12 @@ import static org.mockito.Mockito.verify;
  * Proves unitaries per a la vista grafica Swing (VistaSwingSokoban).
  */
 class VistaSwingSokobanTest {
+	
+	/**
+     * Cas de prova: Actualitzacio de l'estat intern de la Vista Swing.
+     * Tecnica: Caixa Negra - Particio Equivalent Valida (dibuixarTauler i
+     * mostrarMissatge desen el tauler, jugador i text rebuts).
+     */
 
     @Test
     void testDibuixarTaulerIMostrarMissatgeActualitzaEstat() {
@@ -37,6 +43,11 @@ class VistaSwingSokobanTest {
         assertEquals(jugador, vista.getPosicioJugadorActual());
         assertEquals("Moviment realitzat", vista.getUltimMissatge());
     }
+    
+    /**
+     * Cas de prova: Format del missatge de victoria amb el nombre de passos.
+     * Tecnica: Caixa Negra - Particio Equivalent Valida.
+     */
 
     @Test
     void testMostrarVictoriaActualitzaMissatgeAmbPassos() {
@@ -46,6 +57,12 @@ class VistaSwingSokobanTest {
 
         assertEquals("Nivell completat en 12 passos!", vista.getUltimMissatge());
     }
+    
+    /**
+     * Cas de prova: Pulsacio de la tecla fletxa dreta a la Vista.
+     * Tecnica: Mock object amb Mockito (mock de SokobanController per verificar
+     * que gestionarTecla(VK_RIGHT) delega l'ordre "DRETA").
+     */
     
     @Test
     void testTeclaDretaEnviaOrdreDretaAlControlador() {
